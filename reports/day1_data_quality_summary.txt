@@ -13,19 +13,22 @@ SEBI Category Codes (9): ['DC01', 'DC02', 'EC01', 'EC02', 'EC03', 'EC04', 'EC05'
 
 
 === AMFI CODE VALIDATION & DATA QUALITY SUMMARY ===
-WARNING - Missing CSV datasets (2): ['02_nav_history.csv', '08_investor_transactions.csv']
 fund_master unique AMFI codes: 40
-02_nav_history.csv is MISSING: cannot validate fund_master against nav_history yet.
+nav_history unique AMFI codes: 40
+Codes in fund_master missing from nav_history: 0 -> []
+Extra codes in nav_history not in fund_master: 0 -> []
 07_scheme_performance.csv: 40 unique codes | orphan codes not in master=0 | master codes absent=0 -> []
-08_investor_transactions.csv: MISSING (skipped AMFI code check)
+08_investor_transactions.csv: 40 unique codes | orphan codes not in master=0 | master codes absent=0 -> []
 09_portfolio_holdings.csv: 34 unique codes | orphan codes not in master=0 | master codes absent=6 -> ['100025', '101208', '118636', '119120', '120507', '120844']
 
 Dataset Anomalies Overview:
   01_fund_master.csv (40x15): No obvious structural anomalies detected.
+  02_nav_history.csv (46000x3): No obvious structural anomalies detected.
   03_aum_by_fund_house.csv (90x5): No obvious structural anomalies detected.
   04_monthly_sip_inflows.csv (48x6): Missing values -> yoy_growth_pct: 12
   05_category_inflows.csv (144x3): No obvious structural anomalies detected.
   06_industry_folio_count.csv (21x6): No obvious structural anomalies detected.
   07_scheme_performance.csv (40x19): No obvious structural anomalies detected.
+  08_investor_transactions.csv (32778x13): No obvious structural anomalies detected.
   09_portfolio_holdings.csv (322x8): No obvious structural anomalies detected.
   10_benchmark_indices.csv (8050x3): No obvious structural anomalies detected.
