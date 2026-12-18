@@ -1,0 +1,31 @@
+
+=== FUND MASTER EXPLORATION ===
+Total schemes: 40
+AMFI code count: 40 unique | digit lengths: {6: 40}
+Sample AMFI codes: ['119551', '119552', '119598', '119599', '119120', '100016', '125497', '100033', '125498', '100025']
+Unique Fund Houses (10): ['Aditya Birla Sun Life MF', 'Axis Mutual Fund', 'DSP Mutual Fund', 'HDFC Mutual Fund', 'ICICI Prudential MF', 'Kotak Mahindra MF', 'Mirae Asset MF', 'Nippon India MF', 'SBI Mutual Fund', 'UTI Mutual Fund']
+Unique Categories (2): ['Debt', 'Equity']
+Unique Sub-Categories (12): ['ELSS', 'Flexi Cap', 'Gilt', 'Index', 'Index/ETF', 'Large & Mid Cap', 'Large Cap', 'Liquid', 'Mid Cap', 'Short Duration', 'Small Cap', 'Value']
+Unique Risk Grades (risk_category) (5): ['High', 'Low', 'Moderate', 'Moderately High', 'Very High']
+Plans (2): ['Direct', 'Regular']
+SEBI Category Codes (9): ['DC01', 'DC02', 'EC01', 'EC02', 'EC03', 'EC04', 'EC05', 'EC06', 'EI01']
+
+
+
+=== AMFI CODE VALIDATION & DATA QUALITY SUMMARY ===
+WARNING - Missing CSV datasets (2): ['02_nav_history.csv', '08_investor_transactions.csv']
+fund_master unique AMFI codes: 40
+02_nav_history.csv is MISSING: cannot validate fund_master against nav_history yet.
+07_scheme_performance.csv: 40 unique codes | orphan codes not in master=0 | master codes absent=0 -> []
+08_investor_transactions.csv: MISSING (skipped AMFI code check)
+09_portfolio_holdings.csv: 34 unique codes | orphan codes not in master=0 | master codes absent=6 -> ['100025', '101208', '118636', '119120', '120507', '120844']
+
+Dataset Anomalies Overview:
+  01_fund_master.csv (40x15): No obvious structural anomalies detected.
+  03_aum_by_fund_house.csv (90x5): No obvious structural anomalies detected.
+  04_monthly_sip_inflows.csv (48x6): Missing values -> yoy_growth_pct: 12
+  05_category_inflows.csv (144x3): No obvious structural anomalies detected.
+  06_industry_folio_count.csv (21x6): No obvious structural anomalies detected.
+  07_scheme_performance.csv (40x19): No obvious structural anomalies detected.
+  09_portfolio_holdings.csv (322x8): No obvious structural anomalies detected.
+  10_benchmark_indices.csv (8050x3): No obvious structural anomalies detected.
