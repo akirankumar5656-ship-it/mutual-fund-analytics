@@ -35,3 +35,13 @@ pip install -r requirements.txt
   ```bash
   python scripts/data_ingestion.py
   ```
+
+## Day 2 Scripts & Deliverables
+
+- Clean all 10 raw CSVs into `data/processed/`, build the SQLite star schema (`sql/schema.sql`), load `db/bluestock_mf.db` via SQLAlchemy, and verify row counts:
+  ```bash
+  python scripts/etl_pipeline.py
+  ```
+- Analytical SQL queries: `sql/queries.sql` (10 queries verified against `db/bluestock_mf.db`)
+- Data dictionary: `reports/data_dictionary.md`
+- Cleaning & SQLite verification notebook: `notebooks/02_data_cleaning.ipynb`

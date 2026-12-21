@@ -1,0 +1,208 @@
+=== Query 1 (5 rows x 8 cols) ===
+amfi_code                                           scheme_name        fund_house    sub_category    plan  aum_crore  return_3yr_pct  sharpe_ratio
+   148568 Mirae Asset Emerging Bluechip Fund - Regular - Growth    Mirae Asset MF Large & Mid Cap Regular    49046.0           14.56          0.91
+   120842         Kotak Emerging Equity Fund - Regular - Growth Kotak Mahindra MF         Mid Cap Regular    47469.0           18.23          0.96
+   118634        Nippon India Small Cap Fund - Regular - Growth   Nippon India MF       Small Cap Regular    43630.0           20.15          0.81
+   149322            DSP Top 100 Equity Fund - Regular - Growth   DSP Mutual Fund       Large Cap Regular    41828.0           12.82          0.92
+   102886                   UTI Mid Cap Fund - Regular - Growth   UTI Mutual Fund         Mid Cap Regular    41728.0           15.61          0.82
+
+=== Query 2 (53 rows x 7 cols) ===
+  month amfi_code                              scheme_name   avg_nav   min_nav   max_nav  trading_days
+2022-01    125497 HDFC Top 100 Fund - Direct Plan - Growth  553.2827  536.6170  563.9474            21
+2022-02    125497 HDFC Top 100 Fund - Direct Plan - Growth  544.9917  531.5014  563.5422            20
+2022-03    125497 HDFC Top 100 Fund - Direct Plan - Growth  548.7663  529.6352  562.9737            23
+2022-04    125497 HDFC Top 100 Fund - Direct Plan - Growth  578.6486  562.4990  602.2871            21
+2022-05    125497 HDFC Top 100 Fund - Direct Plan - Growth  597.9687  573.0126  620.5554            22
+2022-06    125497 HDFC Top 100 Fund - Direct Plan - Growth  658.0662  628.3310  675.0300            22
+2022-07    125497 HDFC Top 100 Fund - Direct Plan - Growth  647.0040  625.1296  669.2013            21
+2022-08    125497 HDFC Top 100 Fund - Direct Plan - Growth  647.7801  630.8133  661.8026            23
+2022-09    125497 HDFC Top 100 Fund - Direct Plan - Growth  675.4238  651.8890  695.2598            22
+2022-10    125497 HDFC Top 100 Fund - Direct Plan - Growth  666.6887  647.3268  687.9638            21
+2022-11    125497 HDFC Top 100 Fund - Direct Plan - Growth  662.6099  652.3538  671.5872            22
+2022-12    125497 HDFC Top 100 Fund - Direct Plan - Growth  648.9731  635.4862  670.3762            22
+2023-01    125497 HDFC Top 100 Fund - Direct Plan - Growth  646.2434  629.4406  664.6841            22
+2023-02    125497 HDFC Top 100 Fund - Direct Plan - Growth  657.9170  646.6954  674.6227            20
+2023-03    125497 HDFC Top 100 Fund - Direct Plan - Growth  672.5624  658.7613  685.6143            23
+2023-04    125497 HDFC Top 100 Fund - Direct Plan - Growth  684.5353  674.0462  696.6965            20
+2023-05    125497 HDFC Top 100 Fund - Direct Plan - Growth  694.6762  659.7093  732.2056            23
+2023-06    125497 HDFC Top 100 Fund - Direct Plan - Growth  738.1426  718.1775  770.7397            22
+2023-07    125497 HDFC Top 100 Fund - Direct Plan - Growth  726.1929  706.1732  751.3057            21
+2023-08    125497 HDFC Top 100 Fund - Direct Plan - Growth  705.4020  687.2204  751.7106            23
+2023-09    125497 HDFC Top 100 Fund - Direct Plan - Growth  744.4619  726.6141  759.6272            21
+2023-10    125497 HDFC Top 100 Fund - Direct Plan - Growth  768.1806  745.7649  788.7201            22
+2023-11    125497 HDFC Top 100 Fund - Direct Plan - Growth  804.5311  787.7704  821.1339            22
+2023-12    125497 HDFC Top 100 Fund - Direct Plan - Growth  833.7738  817.3157  857.8690            21
+2024-01    125497 HDFC Top 100 Fund - Direct Plan - Growth  816.3767  787.1542  841.5485            23
+2024-02    125497 HDFC Top 100 Fund - Direct Plan - Growth  828.0537  796.3083  844.0821            21
+2024-03    125497 HDFC Top 100 Fund - Direct Plan - Growth  811.9312  799.3449  823.6026            21
+2024-04    125497 HDFC Top 100 Fund - Direct Plan - Growth  818.5228  804.3243  832.9028            22
+2024-05    125497 HDFC Top 100 Fund - Direct Plan - Growth  816.3603  793.8031  832.4174            23
+2024-06    125497 HDFC Top 100 Fund - Direct Plan - Growth  798.1205  775.3852  819.5294            20
+2024-07    125497 HDFC Top 100 Fund - Direct Plan - Growth  820.6857  800.9545  837.5433            23
+2024-08    125497 HDFC Top 100 Fund - Direct Plan - Growth  791.6132  770.3649  811.9229            22
+2024-09    125497 HDFC Top 100 Fund - Direct Plan - Growth  774.2056  741.3100  798.0478            21
+2024-10    125497 HDFC Top 100 Fund - Direct Plan - Growth  762.7665  734.1983  790.1900            23
+2024-11    125497 HDFC Top 100 Fund - Direct Plan - Growth  764.9015  753.0284  779.9421            21
+2024-12    125497 HDFC Top 100 Fund - Direct Plan - Growth  766.5800  728.4784  789.2852            22
+2025-01    125497 HDFC Top 100 Fund - Direct Plan - Growth  762.7695  727.4728  788.5038            23
+2025-02    125497 HDFC Top 100 Fund - Direct Plan - Growth  785.6045  771.5856  806.4566            20
+2025-03    125497 HDFC Top 100 Fund - Direct Plan - Growth  800.7965  777.4241  822.1417            21
+2025-04    125497 HDFC Top 100 Fund - Direct Plan - Growth  854.8145  827.4235  891.7550            22
+2025-05    125497 HDFC Top 100 Fund - Direct Plan - Growth  917.2531  884.6016  946.2803            22
+2025-06    125497 HDFC Top 100 Fund - Direct Plan - Growth  920.7824  897.2362  947.7207            21
+2025-07    125497 HDFC Top 100 Fund - Direct Plan - Growth  924.7542  906.2133  941.8856            23
+2025-08    125497 HDFC Top 100 Fund - Direct Plan - Growth  951.2618  934.6574  975.2467            21
+2025-09    125497 HDFC Top 100 Fund - Direct Plan - Growth  948.5040  917.7939 1002.2649            22
+2025-10    125497 HDFC Top 100 Fund - Direct Plan - Growth  995.3294  973.4931 1015.9409            23
+2025-11    125497 HDFC Top 100 Fund - Direct Plan - Growth  967.3637  946.7033  982.5975            20
+2025-12    125497 HDFC Top 100 Fund - Direct Plan - Growth 1007.4379  986.3407 1040.8503            23
+2026-01    125497 HDFC Top 100 Fund - Direct Plan - Growth 1050.5210 1012.8855 1087.9675            22
+2026-02    125497 HDFC Top 100 Fund - Direct Plan - Growth 1099.5176 1079.3426 1117.8145            20
+2026-03    125497 HDFC Top 100 Fund - Direct Plan - Growth 1158.6381 1097.5512 1224.7030            22
+2026-04    125497 HDFC Top 100 Fund - Direct Plan - Growth 1236.7629 1165.4197 1286.0621            22
+2026-05    125497 HDFC Top 100 Fund - Direct Plan - Growth 1203.6155 1163.2119 1229.7696            21
+
+=== Query 3 (48 rows x 6 cols) ===
+  month  sip_inflow_crore  active_sip_accounts_crore  sip_aum_lakh_crore  reported_yoy_growth_pct  computed_yoy_growth_pct
+2022-01             11517                       4.91                4.80                      NaN                      NaN
+2022-02             11438                       4.93                4.85                      NaN                      NaN
+2022-03             12328                       5.09                5.01                      NaN                      NaN
+2022-04             11863                       5.48                5.12                      NaN                      NaN
+2022-05             12286                       5.55                5.15                      NaN                      NaN
+2022-06             12276                       5.60                5.18                      NaN                      NaN
+2022-07             12140                       5.65                5.25                      NaN                      NaN
+2022-08             12694                       5.71                5.31                      NaN                      NaN
+2022-09             12976                       5.80                5.41                      NaN                      NaN
+2022-10             13040                       5.93                5.55                      NaN                      NaN
+2022-11             13306                       6.00                5.62                      NaN                      NaN
+2022-12             13573                       6.05                5.70                      NaN                      NaN
+2023-01             13856                       6.13                5.82                    20.31                    20.31
+2023-02             13687                       6.19                5.88                    19.66                    19.66
+2023-03             14276                       6.32                6.01                    15.80                    15.80
+2023-04             14749                       6.41                6.15                    24.33                    24.33
+2023-05             14749                       6.50                6.22                    20.05                    20.05
+2023-06             14734                       6.55                6.30                    20.02                    20.02
+2023-07             15245                       6.65                6.45                    25.58                    25.58
+2023-08             15814                       6.73                6.58                    24.58                    24.58
+2023-09             16042                       6.82                6.72                    23.63                    23.63
+2023-10             16928                       6.91                6.90                    29.82                    29.82
+2023-11             17073                       7.00                7.05                    28.31                    28.31
+2023-12             17610                       7.10                7.18                    29.74                    29.74
+2024-01             18838                       7.20                7.35                    35.96                    35.96
+2024-02             19187                       7.30                7.52                    40.18                    40.18
+2024-03             20371                       7.40                7.71                    42.69                    42.69
+2024-04             20371                       7.60                7.90                    38.12                    38.12
+2024-05             21262                       7.78                8.15                    44.16                    44.16
+2024-06             21262                       7.90                8.35                    44.31                    44.31
+2024-07             23332                       8.00                8.56                    53.05                    53.05
+2024-08             23547                       8.11                8.78                    48.90                    48.90
+2024-09             24509                       8.22                8.98                    52.78                    52.78
+2024-10             25323                       8.30                9.22                    49.59                    49.59
+2024-11             25320                       8.40                9.45                    48.30                    48.30
+2024-12             26459                       8.50                9.70                    50.25                    50.25
+2025-01             26400                       8.22               13.00                    40.14                    40.14
+2025-02             25999                       8.30               13.18                    35.50                    35.50
+2025-03             25926                       8.11               13.35                    27.27                    27.27
+2025-04             26632                       8.38               13.55                    30.73                    30.73
+2025-05             26688                       8.50               13.72                    25.52                    25.52
+2025-06             27274                       8.62               13.88                    28.28                    28.28
+2025-07             28464                       8.75               14.05                    22.00                    22.00
+2025-08             28265                       8.85               15.18                    20.04                    20.04
+2025-09             29361                       9.00               15.38                    19.80                    19.80
+2025-10             29529                       9.10               15.55                    16.61                    16.61
+2025-11             30200                       9.20               15.72                    19.27                    19.27
+2025-12             31002                       9.35               15.90                    17.17                    17.17
+
+=== Query 4 (12 rows x 6 cols) ===
+         state  total_transactions  unique_investors  total_amount_inr  avg_ticket_inr  sip_tx_pct
+        Punjab                2965               441       315780459.0       106502.68       60.44
+    Tamil Nadu                2806               425       315177237.0       112322.61       58.52
+Madhya Pradesh                2931               441       308312493.0       105190.21       61.28
+     Rajasthan                2577               413       298645822.0       115888.95       58.17
+       Gujarat                2780               433       298358940.0       107323.36       59.46
+   West Bengal                2748               422       297182514.0       108145.02       59.61
+     Telangana                2718               410       290219284.0       106776.78       60.93
+         Delhi                2677               421       289633404.0       108193.28       59.99
+ Uttar Pradesh                2695               422       285368873.0       105888.26       60.30
+       Haryana                2736               400       279634354.0       102205.54       61.77
+     Karnataka                2621               387       273753570.0       104446.23       61.81
+   Maharashtra                2524               385       269513480.0       106780.30       59.39
+
+=== Query 5 (14 rows x 9 cols) ===
+amfi_code                                          scheme_name               fund_house category   sub_category    plan  expense_ratio_pct  return_3yr_pct  sharpe_ratio
+   118636 Nippon India Gilt Securities Fund - Regular - Growth          Nippon India MF     Debt           Gilt Regular               0.55            5.31          1.33
+   100025         HDFC Short Term Debt Fund - Regular - Growth         HDFC Mutual Fund     Debt Short Duration Regular               0.56            7.37          1.84
+   120844                 Kotak Liquid Fund - Regular - Growth        Kotak Mahindra MF     Debt         Liquid Regular               0.60            6.18          6.18
+   119552             SBI Bluechip Fund - Direct Plan - Growth          SBI Mutual Fund   Equity      Large Cap  Direct               0.66           11.30          0.81
+   119599            SBI Small Cap Fund - Direct Plan - Growth          SBI Mutual Fund   Equity      Small Cap  Direct               0.72           23.14          0.93
+   118633        Nippon India Large Cap Fund - Direct - Growth          Nippon India MF   Equity      Large Cap  Direct               0.72           12.33          0.88
+   120507             ICICI Pru Liquid Fund - Regular - Growth      ICICI Prudential MF     Debt         Liquid Regular               0.74            7.68          7.68
+   119093                 Axis Bluechip Fund - Direct - Growth         Axis Mutual Fund   Equity      Large Cap  Direct               0.75           12.14          0.87
+   119120         SBI Magnum Gilt Fund - Regular Plan - Growth          SBI Mutual Fund     Debt           Gilt Regular               0.77            6.07          1.52
+   125498    HDFC Mid-Cap Opportunities Fund - Direct - Growth         HDFC Mutual Fund   Equity        Mid Cap  Direct               0.78           15.29          0.80
+   101208                  ABSL Liquid Fund - Regular - Growth Aditya Birla Sun Life MF     Debt         Liquid Regular               0.79            5.14          5.14
+   120504            ICICI Pru Bluechip Fund - Direct - Growth      ICICI Prudential MF   Equity      Large Cap  Direct               0.80           14.41          1.03
+   118635                       Nippon India ETF Nifty 50 BeES          Nippon India MF   Equity      Index/ETF  Direct               0.89           11.77          0.91
+   125497             HDFC Top 100 Fund - Direct Plan - Growth         HDFC Mutual Fund   Equity      Large Cap  Direct               0.92           13.38          0.96
+
+=== Query 6 (5 rows x 9 cols) ===
+amfi_code                                   scheme_name sub_category  return_3yr_pct  benchmark_3yr_pct  alpha  beta  sharpe_ratio  sortino_ratio
+   120842 Kotak Emerging Equity Fund - Regular - Growth      Mid Cap           18.23              16.32   1.91  1.00          0.96           1.27
+   120843        Kotak Flexicap Fund - Regular - Growth    Flexi Cap           15.65              13.80   1.85  0.95          0.98           1.57
+   101207        ABSL Small Cap Fund - Regular - Growth    Small Cap           22.38              20.54   1.84  0.97          0.90           1.47
+   149322    DSP Top 100 Equity Fund - Regular - Growth    Large Cap           12.82              11.00   1.82  0.91          0.92           1.63
+   118635                Nippon India ETF Nifty 50 BeES    Index/ETF           11.77               9.97   1.80  1.04          0.91           1.24
+
+=== Query 7 (6 rows x 6 cols) ===
+city_tier transaction_type  tx_count  unique_investors  total_amount_crore  avg_ticket_inr
+      B30          Lumpsum      2751              1265               70.55       256457.03
+      B30       Redemption      1715              1023               42.45       247526.22
+      B30              SIP      6593              1590                7.23        10966.91
+      T30          Lumpsum      5344              2495              135.43       253425.93
+      T30       Redemption      3252              1983               82.00       252158.06
+      T30              SIP     13123              3172               14.49        11043.86
+
+=== Query 8 (10 rows x 5 cols) ===
+              fund_house  aum_mar2022_lakh_cr  aum_dec2025_lakh_cr  growth_pct  num_schemes
+         SBI Mutual Fund                 6.05                12.50      106.61          186
+     ICICI Prudential MF                 4.65                10.74      130.97          216
+        HDFC Mutual Fund                 4.35                 9.30      113.79          195
+         Nippon India MF                 2.70                 7.00      159.26          177
+       Kotak Mahindra MF                 2.70                 5.80      114.81          168
+Aditya Birla Sun Life MF                 2.78                 4.60       65.47          199
+         UTI Mutual Fund                 2.30                 4.10       78.26          142
+        Axis Mutual Fund                 2.50                 3.50       40.00           95
+          Mirae Asset MF                 1.05                 2.90      176.19           56
+         DSP Mutual Fund                 1.10                 2.30      109.09           88
+
+=== Query 9 (14 rows x 5 cols) ===
+        sector  schemes_holding  unique_stocks  total_market_value_cr  avg_position_weight_pct
+       Banking               30              6               62840.29                    10.87
+            IT               27              4               38477.11                    11.39
+        Pharma               22              4               34606.10                    10.72
+    Automobile               26              3               34296.97                     9.81
+     Utilities               19              2               25108.63                    11.06
+Infrastructure               18              2               22433.39                     8.73
+          FMCG               19              2               21151.15                    10.91
+       Telecom               15              1               16051.45                     9.71
+        Energy               13              1               15286.54                     9.07
+   Diversified               14              1               13897.79                    12.09
+        Cement               12              1               11611.97                     8.75
+        Paints               10              1               10612.07                     8.99
+Consumer Goods                9              1                9859.70                    14.18
+          NBFC               11              1                8615.46                    10.83
+
+=== Query 10 (12 rows x 4 cols) ===
+         category  fy25_total_net_inflow_cr  avg_monthly_inflow_cr  inflow_rank
+           Liquid                  451275.0               37606.25            1
+Sectoral/Thematic                  103829.0                8652.42            2
+        Flexi Cap                   63989.0                5332.42            3
+  Large & Mid Cap                   57752.0                4812.67            4
+   Short Duration                   55530.0                4627.50            5
+          Mid Cap                   55312.0                4609.33            6
+        Small Cap                   46596.0                3883.00            7
+           Hybrid                   38868.0                3239.00            8
+        Large Cap                   25633.0                2136.08            9
+     Value/Contra                   16980.0                1415.00           10
+             Gilt                   10395.0                 866.25           11
+             ELSS                    6080.0                 506.67           12
