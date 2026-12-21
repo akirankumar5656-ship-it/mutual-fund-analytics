@@ -45,3 +45,11 @@ pip install -r requirements.txt
 - Analytical SQL queries: `sql/queries.sql` (10 queries verified against `db/bluestock_mf.db`)
 - Data dictionary: `reports/data_dictionary.md`
 - Cleaning & SQLite verification notebook: `notebooks/02_data_cleaning.ipynb`
+
+## Day 4 Performance & Risk Analytics
+
+- Compute daily returns, 1yr/3yr/full-period CAGR, Sharpe & Sortino ratios (`Rf = 6.5%`), OLS Alpha & Beta vs Nifty 100, Maximum Drawdown, Tracking Error, 0–100 Composite Scorecard, and 3-year benchmark chart:
+  ```bash
+  python scripts/compute_metrics.py
+  ```
+- Notebook & deliverables: `notebooks/Performance_Analytics.ipynb`, `data/processed/fund_scorecard.csv`, `data/processed/alpha_beta.csv`, `reports/benchmark_chart.png`

@@ -1,0 +1,41 @@
+amfi_code,scheme_name,fund_house,category,sub_category,plan,expense_ratio_pct,start_date,end_date,trading_days,cagr_1yr_pct,cagr_3yr_pct,cagr_5yr_pct,cagr_full_period_pct,full_period_years,annualised_return_pct,reported_5yr_cagr_pct
+119094,Axis Midcap Fund - Regular - Growth,Axis Mutual Fund,Equity,Mid Cap,Regular,1.38,2022-01-03,2026-05-29,1150,29.91,36.24,,27.1,4.56,27.1,18.94
+100033,HDFC Mid-Cap Opportunities Fund - Regular - Growth,HDFC Mutual Fund,Equity,Mid Cap,Regular,1.38,2022-01-03,2026-05-29,1150,48.42,33.76,,28.93,4.56,28.93,17.69
+101206,ABSL Frontline Equity Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Large Cap,Regular,1.6,2022-01-03,2026-05-29,1150,44.94,32.73,,22.63,4.56,22.63,12.86
+148567,Mirae Asset Large Cap Fund - Regular - Growth,Mirae Asset MF,Equity,Large Cap,Regular,1.46,2022-01-03,2026-05-29,1150,15.47,31.5,,29.74,4.56,29.74,12.68
+120505,ICICI Pru Midcap Fund - Regular - Growth,ICICI Prudential MF,Equity,Mid Cap,Regular,1.36,2022-01-03,2026-05-29,1150,32.17,29.65,,31.51,4.56,31.51,17.55
+119551,SBI Bluechip Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Large Cap,Regular,1.54,2022-01-03,2026-05-29,1150,50.55,28.19,,24.8,4.56,24.8,14.45
+119598,SBI Small Cap Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Small Cap,Regular,1.43,2022-01-03,2026-05-29,1150,83.61,28.08,,31.13,4.56,31.13,20.67
+120504,ICICI Pru Bluechip Fund - Direct - Growth,ICICI Prudential MF,Equity,Large Cap,Direct,0.8,2022-01-03,2026-05-29,1150,13.65,27.89,,22.39,4.56,22.39,13.02
+102887,UTI Flexi Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Flexi Cap,Regular,1.64,2022-01-03,2026-05-29,1150,11.22,26.21,,16.21,4.56,16.21,15.78
+120843,Kotak Flexicap Fund - Regular - Growth,Kotak Mahindra MF,Equity,Flexi Cap,Regular,1.45,2022-01-03,2026-05-29,1150,28.32,25.41,,29.68,4.56,29.68,13.5
+149324,DSP Small Cap Fund - Regular - Growth,DSP Mutual Fund,Equity,Small Cap,Regular,1.52,2022-01-03,2026-05-29,1150,63.36,25.32,,31.0,4.56,31.0,20.61
+149323,DSP Midcap Fund - Regular - Growth,DSP Mutual Fund,Equity,Mid Cap,Regular,1.61,2022-01-03,2026-05-29,1150,22.77,23.89,,28.41,4.56,28.41,19.0
+148569,Mirae Asset Tax Saver Fund - Regular - Growth,Mirae Asset MF,Equity,ELSS,Regular,1.6,2022-01-03,2026-05-29,1150,44.34,23.39,,30.67,4.56,30.67,14.26
+119093,Axis Bluechip Fund - Direct - Growth,Axis Mutual Fund,Equity,Large Cap,Direct,0.75,2022-01-03,2026-05-29,1150,20.98,19.93,,7.61,4.56,7.61,13.66
+118633,Nippon India Large Cap Fund - Direct - Growth,Nippon India MF,Equity,Large Cap,Direct,0.72,2022-01-03,2026-05-29,1150,29.13,18.49,,15.66,4.56,15.66,14.72
+102885,UTI Nifty 50 Index Fund - Regular - Growth,UTI Mutual Fund,Equity,Index,Regular,1.57,2022-01-03,2026-05-29,1150,19.08,18.25,,17.54,4.56,17.54,11.31
+118632,Nippon India Large Cap Fund - Regular - Growth,Nippon India MF,Equity,Large Cap,Regular,1.51,2022-01-03,2026-05-29,1150,23.22,18.19,,23.12,4.56,23.12,14.7
+120506,ICICI Pru Value Discovery Fund - Regular - Growth,ICICI Prudential MF,Equity,Value,Regular,1.41,2022-01-03,2026-05-29,1150,34.36,18.1,,16.44,4.56,16.44,12.6
+125497,HDFC Top 100 Fund - Direct Plan - Growth,HDFC Mutual Fund,Equity,Large Cap,Direct,0.92,2022-01-03,2026-05-29,1150,29.58,17.77,,18.29,4.56,18.29,13.48
+118635,Nippon India ETF Nifty 50 BeES,Nippon India MF,Equity,Index/ETF,Direct,0.89,2022-01-03,2026-05-29,1150,23.05,16.66,,15.36,4.56,15.36,12.31
+149322,DSP Top 100 Equity Fund - Regular - Growth,DSP Mutual Fund,Equity,Large Cap,Regular,1.54,2022-01-03,2026-05-29,1150,19.2,16.61,,12.89,4.56,12.89,12.35
+120841,Kotak Bluechip Fund - Regular - Growth,Kotak Mahindra MF,Equity,Large Cap,Regular,1.59,2022-01-03,2026-05-29,1150,17.64,16.45,,13.03,4.56,13.03,13.42
+119552,SBI Bluechip Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Large Cap,Direct,0.66,2022-01-03,2026-05-29,1150,7.99,15.2,,20.7,4.56,20.7,14.23
+120503,ICICI Pru Bluechip Fund - Regular - Growth,ICICI Prudential MF,Equity,Large Cap,Regular,1.42,2022-01-03,2026-05-29,1150,3.64,14.69,,18.07,4.56,18.07,11.46
+148568,Mirae Asset Emerging Bluechip Fund - Regular - Growth,Mirae Asset MF,Equity,Large & Mid Cap,Regular,1.52,2022-01-03,2026-05-29,1150,9.59,13.53,,21.65,4.56,21.65,15.68
+125498,HDFC Mid-Cap Opportunities Fund - Direct - Growth,HDFC Mutual Fund,Equity,Mid Cap,Direct,0.78,2022-01-03,2026-05-29,1150,16.19,12.56,,10.88,4.56,10.88,15.85
+120842,Kotak Emerging Equity Fund - Regular - Growth,Kotak Mahindra MF,Equity,Mid Cap,Regular,1.56,2022-01-03,2026-05-29,1150,19.38,9.9,,6.46,4.56,6.46,17.75
+118634,Nippon India Small Cap Fund - Regular - Growth,Nippon India MF,Equity,Small Cap,Regular,1.53,2022-01-03,2026-05-29,1150,23.5,8.6,,15.76,4.56,15.76,21.88
+120507,ICICI Pru Liquid Fund - Regular - Growth,ICICI Prudential MF,Debt,Liquid,Regular,0.74,2022-01-03,2026-05-29,1150,7.07,7.06,,6.98,4.56,6.98,7.94
+120844,Kotak Liquid Fund - Regular - Growth,Kotak Mahindra MF,Debt,Liquid,Regular,0.6,2022-01-03,2026-05-29,1150,6.78,6.56,,6.67,4.56,6.67,8.26
+101208,ABSL Liquid Fund - Regular - Growth,Aditya Birla Sun Life MF,Debt,Liquid,Regular,0.79,2022-01-03,2026-05-29,1150,6.91,6.08,,6.27,4.56,6.27,7.95
+119120,SBI Magnum Gilt Fund - Regular Plan - Growth,SBI Mutual Fund,Debt,Gilt,Regular,0.77,2022-01-03,2026-05-29,1150,5.17,5.56,,5.68,4.56,5.68,5.43
+100025,HDFC Short Term Debt Fund - Regular - Growth,HDFC Mutual Fund,Debt,Short Duration,Regular,0.56,2022-01-03,2026-05-29,1150,2.85,4.77,,4.3,4.56,4.3,6.41
+118636,Nippon India Gilt Securities Fund - Regular - Growth,Nippon India MF,Debt,Gilt,Regular,0.55,2022-01-03,2026-05-29,1150,10.8,4.21,,5.13,4.56,5.13,8.71
+119092,Axis Bluechip Fund - Regular - Growth,Axis Mutual Fund,Equity,Large Cap,Regular,1.64,2022-01-03,2026-05-29,1150,4.1,0.61,,6.14,4.56,6.14,14.14
+119599,SBI Small Cap Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Small Cap,Direct,0.72,2022-01-03,2026-05-29,1150,10.36,0.18,,1.98,4.56,1.98,21.82
+100016,HDFC Top 100 Fund - Regular Plan - Growth,HDFC Mutual Fund,Equity,Large Cap,Regular,1.55,2022-01-03,2026-05-29,1150,-2.31,0.16,,2.54,4.56,2.54,11.32
+102886,UTI Mid Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Mid Cap,Regular,1.51,2022-01-03,2026-05-29,1150,-12.85,-1.99,,1.13,4.56,1.13,15.86
+101207,ABSL Small Cap Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Small Cap,Regular,1.53,2022-01-03,2026-05-29,1150,-24.17,-3.16,,7.65,4.56,7.65,23.8
+119095,Axis Small Cap Fund - Regular - Growth,Axis Mutual Fund,Equity,Small Cap,Regular,1.38,2022-01-03,2026-05-29,1150,-44.6,-11.22,,1.47,4.56,1.47,22.62
