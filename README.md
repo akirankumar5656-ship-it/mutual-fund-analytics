@@ -46,6 +46,14 @@ pip install -r requirements.txt
 - Data dictionary: `reports/data_dictionary.md`
 - Cleaning & SQLite verification notebook: `notebooks/02_data_cleaning.ipynb`
 
+## Day 3 Exploratory Data Analysis (EDA)
+
+- Generate all 16 publication-quality PNG charts (`reports/charts/`) and interactive Plotly views:
+  ```bash
+  python scripts/eda_charts.py
+  ```
+- Notebook & deliverables: `notebooks/EDA_Analysis.ipynb` (16+ charts + 10 key EDA findings), `reports/charts/*.png`
+
 ## Day 4 Performance & Risk Analytics
 
 - Compute daily returns, 1yr/3yr/full-period CAGR, Sharpe & Sortino ratios (`Rf = 6.5%`), OLS Alpha & Beta vs Nifty 100, Maximum Drawdown, Tracking Error, 0–100 Composite Scorecard, and 3-year benchmark chart:
