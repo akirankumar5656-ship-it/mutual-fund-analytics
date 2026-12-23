@@ -73,3 +73,29 @@ pip install -r requirements.txt
   python scripts/recommender.py --risk Moderate
   ```
 - Notebook & deliverables: `notebooks/Advanced_Analytics.ipynb`, `data/processed/var_cvar_report.csv`, `scripts/recommender.py`, `reports/rolling_sharpe_chart.png`
+
+## Day 5 & Day 7 Interactive Dashboard, Final Report & Bonus Suite (`D5`, `D7`, `B1`–`B5`)
+
+### End-to-End Master Pipeline
+Run all ingestion, ETL, EDA charts, performance metrics, advanced analytics, bonus quant models, dashboard PDF/PNGs, Final Report PDF, and 12-slide Presentation PPTX in one command:
+```bash
+python run_pipeline.py
+# Add --include-live-nav to refresh live JSON feeds from api.mfapi.in first
+```
+
+### Interactive Dashboard (`D5` + `B2`)
+- Launch the 5-page interactive Streamlit web app (with >=2 slicers/filters on every page):
+  ```bash
+  streamlit run dashboard/app.py
+  ```
+- Executive static exports & Power BI SQLite connection guide: `dashboard/Dashboard.pdf`, `dashboard/page1_industry_overview.png` .. `page4_sip_market_trends.png`, and `dashboard/README.md`.
+
+### Final Report & Presentation (`D7`)
+- Comprehensive analytical report: `reports/Final_Report.pdf`
+- 12-slide executive deck: `reports/Presentation.pptx`
+
+### Bonus Challenges Implemented (`B1`–`B5`)
+- **B1 (Weekday 8 PM Auto-ETL)**: `scripts/scheduled_nav_etl.py` (`--print-schedule` outputs Linux `cron` & Windows `schtasks` definitions)
+- **B2 (Streamlit App)**: `dashboard/app.py` (5 interactive pages including Bonus Quant Lab)
+- **B3 & B4 (Monte Carlo 5Y & Markowitz Efficient Frontier)**: `scripts/bonus_quant.py` (`data/processed/monte_carlo_5yr.csv`, `data/processed/markowitz_weights.csv`, `reports/charts/18_monte_carlo_5yr.png`, `19_markowitz_frontier.png`)
+- **B5 (HTML Weekly Email Report)**: `scripts/email_report_generator.py` (`reports/weekly_performance_summary.html`, optional SMTP delivery via env vars)
