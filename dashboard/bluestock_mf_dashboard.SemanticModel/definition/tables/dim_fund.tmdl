@@ -1,0 +1,102 @@
+table dim_fund
+	lineageTag: f6ad2bda-9e06-4783-a4f2-73e81b9b1491
+
+	column amfi_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: amfi_code
+		lineageTag: 65621012-4a1e-4597-b78f-fa9d353fce55
+
+	column fund_house
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fund_house
+		lineageTag: 659c1ff2-9b88-4591-b9b9-2e6c93d8e82f
+
+	column scheme_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scheme_name
+		lineageTag: 7469a63d-d5d0-42a5-a3d1-5ec1555a076a
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+		lineageTag: f084c3d5-27ce-414c-bcf1-df164a29d9a7
+
+	column sub_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sub_category
+		lineageTag: b0f38c89-3aa9-4866-8eed-125f994d3c6e
+
+	column plan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plan
+		lineageTag: 40708840-3044-4a45-bab9-233258b7ee93
+
+	column launch_date
+		dataType: string
+		summarizeBy: none
+		sourceColumn: launch_date
+		lineageTag: e0f7f0fb-e665-4007-ad5d-c8fae68fe6aa
+
+	column benchmark
+		dataType: string
+		summarizeBy: none
+		sourceColumn: benchmark
+		lineageTag: 48b33bc4-f0a7-4ddd-ae0d-e878b25347f0
+
+	column expense_ratio_pct
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: expense_ratio_pct
+		lineageTag: 67bf4ffb-eedc-4887-ab3e-ef2c34bc4574
+
+	column exit_load_pct
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: exit_load_pct
+		lineageTag: be2bd652-5434-4988-83e0-57ace6925464
+
+	column min_sip_amount
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: min_sip_amount
+		lineageTag: 41e6b0d4-d86e-42aa-9d43-98f0486b5e49
+
+	column min_lumpsum_amount
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: min_lumpsum_amount
+		lineageTag: 1b1f8ac8-5fb3-4911-98ef-80f894aebc83
+
+	column fund_manager
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fund_manager
+		lineageTag: 38d68d16-f04e-4aa5-b6d5-1940ec6ded82
+
+	column risk_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk_category
+		lineageTag: d3fd5c30-b298-4ab0-ad0a-2e59948f5d32
+
+	column sebi_category_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sebi_category_code
+		lineageTag: a6595fde-04e3-4791-911e-94ce0d5dd6ea
+
+	partition 'dim_fund-Partition' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\KIRAN KUMAR\Capstone internship\data\processed\clean_fund_master.csv"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", type text}, {"fund_house", type text}, {"scheme_name", type text}, {"category", type text}, {"sub_category", type text}, {"plan", type text}, {"launch_date", type text}, {"benchmark", type text}, {"expense_ratio_pct", type number}, {"exit_load_pct", type number}, {"min_sip_amount", Int64.Type}, {"min_lumpsum_amount", Int64.Type}, {"fund_manager", type text}, {"risk_category", type text}, {"sebi_category_code", type text}})
+			in
+				#"Changed Type"

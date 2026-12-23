@@ -1,0 +1,46 @@
+{
+  "config": "{\"version\":\"5.55\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"version\":\"5.55\",\"type\":2}}}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "Page 1 - Industry Overview",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": []
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "Page 2 - Fund Performance",
+      "ordinal": 1,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": []
+    },
+    {
+      "name": "ReportSection3",
+      "displayName": "Page 3 - Investor Analytics",
+      "ordinal": 2,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": []
+    },
+    {
+      "name": "ReportSection4",
+      "displayName": "Page 4 - SIP & Market Trends",
+      "ordinal": 3,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": []
+    },
+    {
+      "name": "ReportSection5",
+      "displayName": "NAV Detail Drill-Through",
+      "ordinal": 4,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": []
+    }
+  ]
+}

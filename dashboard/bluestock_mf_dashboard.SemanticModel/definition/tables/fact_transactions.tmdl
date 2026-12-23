@@ -1,0 +1,103 @@
+table fact_transactions
+	lineageTag: adeb8ce3-87b9-469e-95d8-6e1e72d4ebf7
+
+	column tx_id
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: tx_id
+		lineageTag: 63ec79a4-5184-422c-810e-6664fe714529
+
+	column investor_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: investor_id
+		lineageTag: 7fbd6827-8efe-462d-8200-96c536d117be
+
+	column transaction_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: transaction_date
+		lineageTag: 53319105-7946-4745-9dba-ada654b7e0c8
+
+	column amfi_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: amfi_code
+		lineageTag: 5a7a155c-cb11-4d9a-8293-5e216114fd24
+
+	column transaction_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: transaction_type
+		lineageTag: e1d8c03a-132e-4a34-9e19-4d82a8d9ec49
+
+	column amount_inr
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: amount_inr
+		lineageTag: 512b0cc7-b00a-4bc8-baca-a2ce67309344
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+		lineageTag: 6526bbc3-c0f5-4e5f-a767-1d11d19e52c1
+
+	column city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+		lineageTag: c60384a7-716e-4aa3-b54b-0d646354be00
+
+	column city_tier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city_tier
+		lineageTag: 91c4baa6-75f1-4731-b144-fca77eb34ba1
+
+	column age_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_group
+		lineageTag: e4e2654b-db63-41e5-a155-e9a7c8fd72f3
+
+	column gender
+		dataType: string
+		summarizeBy: none
+		sourceColumn: gender
+		lineageTag: ec0c8d6c-e8d2-4744-bed2-b6b368af51e4
+
+	column annual_income_lakh
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: annual_income_lakh
+		lineageTag: b15ac7d5-cdb9-452d-bf25-f6cd0c551785
+
+	column payment_mode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_mode
+		lineageTag: 3832aa43-2b7b-4f6c-acd8-ba15b1552432
+
+	column kyc_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kyc_status
+		lineageTag: ae0b1813-7d07-4c27-b521-a53a02a7f2cf
+
+	measure 'Total Transaction Amount (Cr)' = DIVIDE(SUM(fact_transactions[amount_inr]), 10000000)
+		formatString: #,##0.00
+		lineageTag: d870495d-0cd3-48d2-a291-1a57722ad114
+	measure 'Avg SIP Ticket (INR)' = CALCULATE(AVERAGE(fact_transactions[amount_inr]), fact_transactions[transaction_type] = "SIP")
+		formatString: #,##0
+		lineageTag: a6ca98fa-a76e-4e96-8cdf-9b6c9b0c6f51
+
+	partition 'fact_transactions-Partition' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\KIRAN KUMAR\Capstone internship\data\processed\clean_transactions.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"tx_id", Int64.Type}, {"investor_id", type text}, {"transaction_date", type date}, {"amfi_code", type text}, {"transaction_type", type text}, {"amount_inr", Int64.Type}, {"state", type text}, {"city", type text}, {"city_tier", type text}, {"age_group", type text}, {"gender", type text}, {"annual_income_lakh", type number}, {"payment_mode", type text}, {"kyc_status", type text}})
+			in
+				#"Changed Type"

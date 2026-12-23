@@ -1,0 +1,36 @@
+table fact_nav
+	lineageTag: b3aaa55d-3c85-4ced-b3da-00c84f4708e7
+
+	column amfi_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: amfi_code
+		lineageTag: 544bcb8d-f97f-436f-a6b8-5b5ecad0fe71
+
+	column nav_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: nav_date
+		lineageTag: 2a6dfa8c-154a-4c42-a3a0-5e8ba7d405c4
+
+	column nav
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: nav
+		lineageTag: 0429da04-b657-40fe-a9b7-950ddc20aeef
+
+	column daily_return
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: daily_return
+		lineageTag: 1b1080a5-0095-4782-bc16-2189b009e6c2
+
+	partition 'fact_nav-Partition' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\KIRAN KUMAR\Capstone internship\data\processed\clean_nav.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", type text}, {"nav_date", type date}, {"nav", type number}, {"daily_return", type number}})
+			in
+				#"Changed Type"

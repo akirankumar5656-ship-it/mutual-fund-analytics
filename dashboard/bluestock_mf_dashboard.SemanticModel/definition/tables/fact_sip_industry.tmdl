@@ -1,0 +1,58 @@
+table fact_sip_industry
+	lineageTag: 666e72fd-dacd-48fe-a444-7e8bfc7544c0
+
+	column month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month
+		lineageTag: 7a0dc60b-e161-4111-82b4-063641b8dc47
+
+	column sip_inflow_crore
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: sip_inflow_crore
+		lineageTag: 9227ef1f-bef7-4d9f-ae0c-fca3450bd09a
+
+	column active_sip_accounts_crore
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: active_sip_accounts_crore
+		lineageTag: 1e16098b-1d15-4c2d-836d-2d5ba7700b94
+
+	column new_sip_accounts_lakh
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: new_sip_accounts_lakh
+		lineageTag: 4c52eb64-7892-4daa-88c0-f056237b1e46
+
+	column sip_aum_lakh_crore
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: sip_aum_lakh_crore
+		lineageTag: e101c7bd-e78c-43ee-b22a-0527807376a6
+
+	column yoy_growth_pct
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: yoy_growth_pct
+		lineageTag: 0da46538-150b-498a-bbee-88634ebfcd24
+
+	column is_new_sip_spike
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: is_new_sip_spike
+		lineageTag: 35e10e10-da4f-4fac-a171-04b9e26bc942
+
+	measure 'Peak Monthly SIP Inflow (Cr)' = MAX(fact_sip_industry[sip_inflow_crore])
+		formatString: #,##0
+		lineageTag: 33ab3a9e-4161-43ac-b4ce-62cb33f510e0
+
+	partition 'fact_sip_industry-Partition' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\KIRAN KUMAR\Capstone internship\data\processed\clean_monthly_sip_inflows.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type text}, {"sip_inflow_crore", Int64.Type}, {"active_sip_accounts_crore", type number}, {"new_sip_accounts_lakh", type number}, {"sip_aum_lakh_crore", type number}, {"yoy_growth_pct", type number}, {"is_new_sip_spike", Int64.Type}})
+			in
+				#"Changed Type"

@@ -1,0 +1,30 @@
+table fact_benchmarks
+	lineageTag: 51cd477f-382e-435d-b89c-43e73df81ff0
+
+	column date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: date
+		lineageTag: afb0340b-6471-4067-b3bc-68222b166bc5
+
+	column index_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: index_name
+		lineageTag: 8eacef3e-98ba-4ca6-b5d9-7b4c63849c8e
+
+	column close_value
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: close_value
+		lineageTag: 96498819-068e-4c8b-97bf-e613863f4fd7
+
+	partition 'fact_benchmarks-Partition' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\KIRAN KUMAR\Capstone internship\data\processed\clean_benchmark_indices.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"index_name", type text}, {"close_value", type number}})
+			in
+				#"Changed Type"

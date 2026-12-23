@@ -1,0 +1,49 @@
+table fact_aum
+	lineageTag: d3f1980e-6cab-4d18-b7ff-295194981da1
+
+	column date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: date
+		lineageTag: bd71a1a5-76f5-4d4a-9df2-c0d963f9b73b
+
+	column fund_house
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fund_house
+		lineageTag: 7995ca14-3a57-4182-a2a2-a0ee0edc0991
+
+	column aum_lakh_crore
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: aum_lakh_crore
+		lineageTag: 3a4c4572-5947-4184-885e-981e51ff2a86
+
+	column aum_crore
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: aum_crore
+		lineageTag: a944d34f-6027-48e4-8065-3d132167c4ba
+
+	column num_schemes
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: num_schemes
+		lineageTag: 1c0ae3f7-3d3d-40fa-8f3c-4adc6fc2130a
+
+	measure 'Latest Total Top10 AUM (L Cr)' = CALCULATE(SUM(fact_aum[aum_lakh_crore]), LASTDATE(fact_aum[date]))
+		formatString: #,##0.00
+		lineageTag: 0c3c771b-3e2c-4ad1-8546-a560f9a110e3
+	measure 'Latest Top10 Schemes Count' = CALCULATE(SUM(fact_aum[num_schemes]), LASTDATE(fact_aum[date]))
+		formatString: #,##0
+		lineageTag: 54998734-72c5-4671-92fa-b261c8b205c6
+
+	partition 'fact_aum-Partition' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\KIRAN KUMAR\Capstone internship\data\processed\clean_aum_by_fund_house.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"fund_house", type text}, {"aum_lakh_crore", type number}, {"aum_crore", Int64.Type}, {"num_schemes", Int64.Type}})
+			in
+				#"Changed Type"

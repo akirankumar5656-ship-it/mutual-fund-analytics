@@ -1,0 +1,48 @@
+table fact_folio_count
+	lineageTag: 4be84339-3cc9-4d79-be49-66c540d7cf50
+
+	column month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month
+		lineageTag: 6befd18c-8e38-48f1-8907-eb187330802c
+
+	column total_folios_crore
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: total_folios_crore
+		lineageTag: debcf6a1-39e7-4900-aae7-325a7d44b6eb
+
+	column equity_folios_crore
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: equity_folios_crore
+		lineageTag: 06f249b2-71a1-44f4-a672-dfa654035338
+
+	column debt_folios_crore
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: debt_folios_crore
+		lineageTag: 4bdfd29b-7f46-4e45-bfbe-0f394f91fd0f
+
+	column hybrid_folios_crore
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: hybrid_folios_crore
+		lineageTag: 94918575-c531-4e98-8e9c-42e97ee56005
+
+	column others_folios_crore
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: others_folios_crore
+		lineageTag: a889b7fe-19ef-449b-bf91-a8199dc4a010
+
+	partition 'fact_folio_count-Partition' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\KIRAN KUMAR\Capstone internship\data\processed\clean_industry_folio_count.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type text}, {"total_folios_crore", type number}, {"equity_folios_crore", type number}, {"debt_folios_crore", type number}, {"hybrid_folios_crore", type number}, {"others_folios_crore", type number}})
+			in
+				#"Changed Type"
