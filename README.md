@@ -61,3 +61,15 @@ pip install -r requirements.txt
   python scripts/compute_metrics.py
   ```
 - Notebook & deliverables: `notebooks/Performance_Analytics.ipynb`, `data/processed/fund_scorecard.csv`, `data/processed/alpha_beta.csv`, `reports/benchmark_chart.png`
+
+## Day 6 Advanced Analytics & Risk Metrics
+
+- Compute Historical 95% VaR/CVaR, Rolling 90-day Sharpe chart, Investor Cohorts, SIP Continuity (`6+` SIPs), and Portfolio Sector HHI:
+  ```bash
+  python scripts/advanced_analytics.py
+  ```
+- Run the risk-profile fund recommender (`Low` / `Moderate` / `High`):
+  ```bash
+  python scripts/recommender.py --risk Moderate
+  ```
+- Notebook & deliverables: `notebooks/Advanced_Analytics.ipynb`, `data/processed/var_cvar_report.csv`, `scripts/recommender.py`, `reports/rolling_sharpe_chart.png`
