@@ -123,6 +123,7 @@ def send_email_if_configured(html_path: Path, recipient: str) -> None:
 
 
 def main() -> None:
+    """CLI entrypoint to generate and optionally email the weekly HTML summary report."""
     parser = argparse.ArgumentParser(description="Generate (and optionally send) weekly HTML performance report.")
     parser.add_argument("--to", help="Optional recipient email address when SMTP env vars are configured.")
     args = parser.parse_args()

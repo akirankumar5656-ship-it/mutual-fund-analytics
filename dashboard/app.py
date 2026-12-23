@@ -25,6 +25,7 @@ st.set_page_config(
 
 @st.cache_data
 def load_csv(name: str) -> pd.DataFrame:
+    """Load a processed CSV file by filename if it exists."""
     path = PROCESSED_DIR / name
     if not path.exists():
         return pd.DataFrame()
@@ -33,6 +34,7 @@ def load_csv(name: str) -> pd.DataFrame:
 
 @st.cache_data
 def load_all_datasets() -> dict[str, pd.DataFrame]:
+    """Load and parse all cleaned datasets and analytics outputs for dashboard pages."""
     names = {
         "fund_master": "clean_fund_master.csv",
         "nav": "clean_nav.csv",
@@ -77,6 +79,7 @@ def load_all_datasets() -> dict[str, pd.DataFrame]:
 
 
 def render_industry_overview(data: dict[str, pd.DataFrame]) -> None:
+    """Render Page 1 (Industry Overview) with Year and AMC slicers."""
     st.title("Page 1 — Industry Overview (2022–2025)")
     aum = data["aum"].copy()
     folios = data["folios"].copy()
@@ -148,6 +151,7 @@ def render_industry_overview(data: dict[str, pd.DataFrame]) -> None:
 
 
 def render_fund_performance(data: dict[str, pd.DataFrame]) -> None:
+    """Render Page 2 (Fund Performance, Scorecard & NAV Drill-Through)."""
     st.title("Page 2 — Fund Performance, Risk-Return & NAV Drill-Through")
     sc = data["scorecard"].copy()
     nav = data["nav"].copy()
@@ -255,6 +259,7 @@ def render_fund_performance(data: dict[str, pd.DataFrame]) -> None:
 
 
 def render_investor_analytics(data: dict[str, pd.DataFrame]) -> None:
+    """Render Page 3 (Investor Analytics & Demographics) with state/age/tier slicers."""
     st.title("Page 3 — Investor Analytics, Demographics & Monthly Volume")
     txns = data["txns"].copy()
 
@@ -349,6 +354,7 @@ def render_investor_analytics(data: dict[str, pd.DataFrame]) -> None:
 
 
 def render_sip_market_trends(data: dict[str, pd.DataFrame]) -> None:
+    """Render Page 4 (Dual-axis SIP + Nifty 50 & FY25 Category Flows)."""
     st.title("Page 4 — SIP Inflows, Nifty 50 & Category Flows")
     sip = data["sip"].copy()
     bench = data["benchmarks"].copy()
@@ -417,6 +423,7 @@ def render_sip_market_trends(data: dict[str, pd.DataFrame]) -> None:
 
 
 def render_bonus_quant(data: dict[str, pd.DataFrame]) -> None:
+    """Render Page 5 (Bonus Quant Lab: Recommender, Monte Carlo & Markowitz)."""
     st.title("Page 5 — Bonus Quant Lab & Risk Recommender")
     mc = data["monte_carlo"]
     mk = data["markowitz"]
@@ -447,6 +454,7 @@ def render_bonus_quant(data: dict[str, pd.DataFrame]) -> None:
 
 
 def main() -> None:
+    """Run the multipage Streamlit mutual fund analytics application."""
     data = load_all_datasets()
     st.sidebar.title("Bluestock MF Analytics")
     st.sidebar.caption("Indian Mutual Fund Capstone Dashboard (2022–2026)")

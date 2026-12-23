@@ -11,6 +11,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 
 def main() -> None:
+    """Parse CLI flags and run the full end-to-end mutual fund analytics pipeline."""
     parser = argparse.ArgumentParser(description="Run the full Bluestock Mutual Fund Analytics Capstone pipeline.")
     parser.add_argument(
         "--include-live-nav",

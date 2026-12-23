@@ -46,6 +46,7 @@ def _short_scheme(name: str, max_len: int = 24) -> str:
 
 
 def build_page1(out_path: Path) -> None:
+    """Render Page 1 (Industry Overview) dashboard PNG."""
     aum = pd.read_csv(PROCESSED_DIR / "clean_aum_by_fund_house.csv")
     aum["date_dt"] = pd.to_datetime(aum["date"])
     folios = pd.read_csv(PROCESSED_DIR / "clean_industry_folio_count.csv").sort_values("month")
@@ -93,6 +94,7 @@ def build_page1(out_path: Path) -> None:
 
 
 def build_page2(out_path: Path) -> None:
+    """Render Page 2 (Fund Performance & Scorecard) dashboard PNG."""
     sc = pd.read_csv(PROCESSED_DIR / "fund_scorecard.csv").sort_values("composite_score", ascending=False)
     perf = pd.read_csv(PROCESSED_DIR / "clean_performance.csv")
     sc["aum_crore"] = sc["amfi_code"].map(perf.set_index("amfi_code")["aum_crore"].to_dict()).fillna(5000.0)
@@ -179,6 +181,7 @@ def build_page2(out_path: Path) -> None:
 
 
 def build_page3(out_path: Path) -> None:
+    """Render Page 3 (Investor Analytics) dashboard PNG."""
     txns = pd.read_csv(PROCESSED_DIR / "clean_transactions.csv", parse_dates=["transaction_date"])
     cont = pd.read_csv(PROCESSED_DIR / "sip_continuity.csv")
 
@@ -239,6 +242,7 @@ def build_page3(out_path: Path) -> None:
 
 
 def build_page4(out_path: Path) -> None:
+    """Render Page 4 (SIP & Market Trends) dashboard PNG."""
     sip = pd.read_csv(PROCESSED_DIR / "clean_monthly_sip_inflows.csv").sort_values("month")
     bench = pd.read_csv(PROCESSED_DIR / "clean_benchmark_indices.csv", parse_dates=["date"])
     cat = pd.read_csv(PROCESSED_DIR / "clean_category_inflows.csv")
@@ -303,6 +307,7 @@ def build_page4(out_path: Path) -> None:
 
 
 def generate_dashboard_exports() -> Path:
+    """Export all 4 dashboard page PNGs and combine them into dashboard/Dashboard.pdf."""
     DASHBOARD_DIR.mkdir(parents=True, exist_ok=True)
     pages = [
         ("page1_industry_overview.png", build_page1),

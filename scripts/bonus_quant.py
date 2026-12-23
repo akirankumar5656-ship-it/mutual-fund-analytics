@@ -114,6 +114,7 @@ def run_markowitz_frontier(
     n_assets = len(codes)
 
     def port_stats(weights: np.ndarray) -> tuple[float, float, float]:
+        """Return annualised return, volatility, and Sharpe ratio for a weight vector."""
         ret = float(weights @ mu)
         vol = float(np.sqrt(weights @ cov @ weights))
         sharpe = (ret - RISK_FREE_RATE) / vol if vol > 0 else 0.0

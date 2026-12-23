@@ -145,6 +145,7 @@ def _build_dim_date_obj() -> dict:
 
 
 def generate_pbip() -> Path:
+    """Build the Power BI Project (.pbip) directory, validated model.bim, and Report files."""
     tmdl_dir = MODEL_DIR / "definition"
     if tmdl_dir.exists():
         shutil.rmtree(tmdl_dir)

@@ -77,6 +77,7 @@ def save_scheme_nav(scheme_code: str, label: str = "", output_dir: Path = RAW_DA
 
 
 def main() -> None:
+    """CLI entrypoint to fetch live NAV histories from mfapi.in."""
     parser = argparse.ArgumentParser(description="Fetch live mutual fund NAVs from mfapi.in")
     parser.add_argument(
         "--codes",

@@ -50,6 +50,7 @@ def print_schedule_instructions() -> None:
 
 
 def main() -> None:
+    """CLI entrypoint to execute or print the weekday 8 PM mfapi.in ETL schedule."""
     parser = argparse.ArgumentParser(description="Weekday 8 PM scheduled mfapi.in ETL runner.")
     parser.add_argument("--print-schedule", action="store_true", help="Print cron & Windows Task Scheduler commands.")
     args = parser.parse_args()

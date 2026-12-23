@@ -183,6 +183,7 @@ def validate_amfi_codes(datasets: Dict[str, pd.DataFrame], missing: List[str] | 
 
 
 def main() -> None:
+    """CLI entrypoint to profile datasets, explore fund master, and validate AMFI codes."""
     parser = argparse.ArgumentParser(description="Ingest and validate Bluestock MF CSV datasets.")
     parser.add_argument(
         "--allow-partial",

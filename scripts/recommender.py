@@ -64,6 +64,7 @@ def recommend_funds(
 
 
 def main() -> None:
+    """CLI entrypoint to print top Sharpe-ranked mutual funds by risk appetite."""
     parser = argparse.ArgumentParser(description="Recommend top mutual funds by Sharpe ratio for a risk profile.")
     parser.add_argument(
         "--risk",
