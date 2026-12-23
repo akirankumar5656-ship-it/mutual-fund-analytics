@@ -96,6 +96,16 @@ def _build_table_obj(table_name: str, csv_name: str, overrides: dict[str, str], 
 
 
 def _build_dim_date_obj() -> dict:
+    m_expr = [
+        "let",
+        "    Dates = List.Dates(#date(2022, 1, 1), 1642, #duration(1, 0, 0, 0)),",
+        '    #"Converted to Table" = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),',
+        '    #"Changed Type" = Table.TransformColumnTypes(#"Converted to Table",{{"Date", type date}}),',
+        '    #"Inserted Year" = Table.AddColumn(#"Changed Type", "Year", each Date.Year([Date]), Int64.Type),',
+        '    #"Inserted YearMonth" = Table.AddColumn(#"Inserted Year", "YearMonth", each Date.ToText([Date], "yyyy-MM"), type text)',
+        "in",
+        '    #"Inserted YearMonth"',
+    ]
     return {
         "name": "dim_date",
         "lineageTag": _uid(),
@@ -105,23 +115,21 @@ def _build_dim_date_obj() -> dict:
                 "dataType": "dateTime",
                 "isKey": True,
                 "formatString": "yyyy-mm-dd",
-                "sourceColumn": "[Date]",
+                "sourceColumn": "Date",
                 "summarizeBy": "none",
                 "lineageTag": _uid(),
             },
             {
                 "name": "Year",
-                "type": "calculated",
                 "dataType": "int64",
-                "expression": "YEAR(dim_date[Date])",
+                "sourceColumn": "Year",
                 "summarizeBy": "none",
                 "lineageTag": _uid(),
             },
             {
                 "name": "YearMonth",
-                "type": "calculated",
                 "dataType": "string",
-                "expression": 'FORMAT(dim_date[Date], "yyyy-MM")',
+                "sourceColumn": "YearMonth",
                 "summarizeBy": "none",
                 "lineageTag": _uid(),
             },
@@ -130,10 +138,7 @@ def _build_dim_date_obj() -> dict:
             {
                 "name": "dim_date-Partition",
                 "mode": "import",
-                "source": {
-                    "type": "calculated",
-                    "expression": "CALENDAR(DATE(2022, 1, 1), DATE(2026, 6, 30))",
-                },
+                "source": {"type": "m", "expression": m_expr},
             }
         ],
     }

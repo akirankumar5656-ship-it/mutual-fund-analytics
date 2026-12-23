@@ -8,32 +8,30 @@
     "tables": [
       {
         "name": "dim_date",
-        "lineageTag": "8cb0634f-b192-49fd-838c-8a81e55a0ac6",
+        "lineageTag": "ad318489-8a4a-44a5-b322-97efde786d89",
         "columns": [
           {
             "name": "Date",
             "dataType": "dateTime",
             "isKey": true,
             "formatString": "yyyy-mm-dd",
-            "sourceColumn": "[Date]",
+            "sourceColumn": "Date",
             "summarizeBy": "none",
-            "lineageTag": "fb59f085-d1fb-491c-a157-ca725d75d99f"
+            "lineageTag": "516dbaca-aa31-45b2-9241-05fe38c7818a"
           },
           {
             "name": "Year",
-            "type": "calculated",
             "dataType": "int64",
-            "expression": "YEAR(dim_date[Date])",
+            "sourceColumn": "Year",
             "summarizeBy": "none",
-            "lineageTag": "681feb19-652c-4224-becc-c8054080cf57"
+            "lineageTag": "310b4344-1ec0-4822-b894-a9fc9cc075c3"
           },
           {
             "name": "YearMonth",
-            "type": "calculated",
             "dataType": "string",
-            "expression": "FORMAT(dim_date[Date], \"yyyy-MM\")",
+            "sourceColumn": "YearMonth",
             "summarizeBy": "none",
-            "lineageTag": "dfa44fe3-3113-49dd-a6de-f1f081970fb5"
+            "lineageTag": "7985af67-9e57-4428-9dbe-4b00ff2952f9"
           }
         ],
         "partitions": [
@@ -41,120 +39,129 @@
             "name": "dim_date-Partition",
             "mode": "import",
             "source": {
-              "type": "calculated",
-              "expression": "CALENDAR(DATE(2022, 1, 1), DATE(2026, 6, 30))"
+              "type": "m",
+              "expression": [
+                "let",
+                "    Dates = List.Dates(#date(2022, 1, 1), 1642, #duration(1, 0, 0, 0)),",
+                "    #\"Converted to Table\" = Table.FromList(Dates, Splitter.SplitByNothing(), {\"Date\"}, null, ExtraValues.Error),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Converted to Table\",{{\"Date\", type date}}),",
+                "    #\"Inserted Year\" = Table.AddColumn(#\"Changed Type\", \"Year\", each Date.Year([Date]), Int64.Type),",
+                "    #\"Inserted YearMonth\" = Table.AddColumn(#\"Inserted Year\", \"YearMonth\", each Date.ToText([Date], \"yyyy-MM\"), type text)",
+                "in",
+                "    #\"Inserted YearMonth\""
+              ]
             }
           }
         ]
       },
       {
         "name": "dim_fund",
-        "lineageTag": "955dbb22-16c0-4606-9095-f946c44fe0a4",
+        "lineageTag": "a0ee9711-a66f-411e-8df6-bc9d7ed45093",
         "columns": [
           {
             "name": "amfi_code",
             "dataType": "string",
             "sourceColumn": "amfi_code",
             "summarizeBy": "none",
-            "lineageTag": "051fff07-8910-4b67-90da-738a15a735e9"
+            "lineageTag": "0f1fc847-03fb-40cf-b5cf-aaa910ee3d50"
           },
           {
             "name": "fund_house",
             "dataType": "string",
             "sourceColumn": "fund_house",
             "summarizeBy": "none",
-            "lineageTag": "9bcc1c1d-05ee-406b-b38f-8f0523737815"
+            "lineageTag": "90153f92-e1f3-4436-b721-6950c0f82f12"
           },
           {
             "name": "scheme_name",
             "dataType": "string",
             "sourceColumn": "scheme_name",
             "summarizeBy": "none",
-            "lineageTag": "0867bd9b-14e4-422b-aa60-9c65eb68182b"
+            "lineageTag": "c07250ad-45f0-4b54-b16f-5d3b954f41a6"
           },
           {
             "name": "category",
             "dataType": "string",
             "sourceColumn": "category",
             "summarizeBy": "none",
-            "lineageTag": "8b5e4978-475a-4b16-87cf-cec6f9201497"
+            "lineageTag": "28fca265-c5a3-48c1-87bc-b15d1d37ca7b"
           },
           {
             "name": "sub_category",
             "dataType": "string",
             "sourceColumn": "sub_category",
             "summarizeBy": "none",
-            "lineageTag": "c1577a81-1548-4ea9-b578-f829bb9fe95a"
+            "lineageTag": "856c25e0-daf6-4d24-a31f-55c3756b86a2"
           },
           {
             "name": "plan",
             "dataType": "string",
             "sourceColumn": "plan",
             "summarizeBy": "none",
-            "lineageTag": "6d1c2b6d-ea84-42f7-9dfe-38d138ad1847"
+            "lineageTag": "86663e37-7886-4f88-82ab-8faa04108618"
           },
           {
             "name": "launch_date",
             "dataType": "string",
             "sourceColumn": "launch_date",
             "summarizeBy": "none",
-            "lineageTag": "d7333473-4e37-4ccd-93e4-835b3b4c68f0"
+            "lineageTag": "e731dcff-b8ca-4583-92ea-28de5150579b"
           },
           {
             "name": "benchmark",
             "dataType": "string",
             "sourceColumn": "benchmark",
             "summarizeBy": "none",
-            "lineageTag": "f35ad4ab-69f8-4484-8157-7c4f66f83d1a"
+            "lineageTag": "950ada60-340b-447c-9f6c-a609fb59ba48"
           },
           {
             "name": "expense_ratio_pct",
             "dataType": "double",
             "sourceColumn": "expense_ratio_pct",
             "summarizeBy": "sum",
-            "lineageTag": "b7804742-e083-431b-bf60-719629c9450d"
+            "lineageTag": "52beda68-644c-4e87-a6db-abadf9421424"
           },
           {
             "name": "exit_load_pct",
             "dataType": "double",
             "sourceColumn": "exit_load_pct",
             "summarizeBy": "sum",
-            "lineageTag": "f43b3eff-3e15-47c8-af7f-1fdecb1db66f"
+            "lineageTag": "602bedbe-3733-4cb5-bef1-7c0fb7ea0f2c"
           },
           {
             "name": "min_sip_amount",
             "dataType": "int64",
             "sourceColumn": "min_sip_amount",
             "summarizeBy": "sum",
-            "lineageTag": "065fda6a-f5c3-4eb7-af0e-759e86441085"
+            "lineageTag": "1e83426c-1a5c-47ba-b19e-d5fe06282df2"
           },
           {
             "name": "min_lumpsum_amount",
             "dataType": "int64",
             "sourceColumn": "min_lumpsum_amount",
             "summarizeBy": "sum",
-            "lineageTag": "a88eb52a-b459-4291-a809-c0ac056d7f60"
+            "lineageTag": "807fe6ae-06e9-4a5a-8e64-49e52e5ae44a"
           },
           {
             "name": "fund_manager",
             "dataType": "string",
             "sourceColumn": "fund_manager",
             "summarizeBy": "none",
-            "lineageTag": "5462264a-2f20-48b2-80cd-936287bf8773"
+            "lineageTag": "ed864d05-a419-481b-8d49-bdc0dbd563dc"
           },
           {
             "name": "risk_category",
             "dataType": "string",
             "sourceColumn": "risk_category",
             "summarizeBy": "none",
-            "lineageTag": "13c2e8e2-e213-4348-b04c-be2aadf28601"
+            "lineageTag": "6b3278f6-c541-4691-b53c-ca9eaaf916ba"
           },
           {
             "name": "sebi_category_code",
             "dataType": "string",
             "sourceColumn": "sebi_category_code",
             "summarizeBy": "none",
-            "lineageTag": "45fcbbd9-d162-4741-b9ab-c4e134ff8a3b"
+            "lineageTag": "4dea0e95-1cf3-4b68-95bb-40807803f45a"
           }
         ],
         "partitions": [
@@ -177,35 +184,35 @@
       },
       {
         "name": "fact_nav",
-        "lineageTag": "843d4565-aac9-46ba-ae82-45263c62c522",
+        "lineageTag": "b2787a5e-0f49-4501-b800-79f4bef0d220",
         "columns": [
           {
             "name": "amfi_code",
             "dataType": "string",
             "sourceColumn": "amfi_code",
             "summarizeBy": "none",
-            "lineageTag": "6b38f4d8-a6b3-431f-a208-7dda1064508e"
+            "lineageTag": "a8a13c6c-111a-4626-b1ee-8f182570d288"
           },
           {
             "name": "nav_date",
             "dataType": "dateTime",
             "sourceColumn": "nav_date",
             "summarizeBy": "none",
-            "lineageTag": "82b2f401-cecd-45b0-8362-ba6d65e35700"
+            "lineageTag": "a3f4d3bc-3ada-43a9-b453-d49008d98c80"
           },
           {
             "name": "nav",
             "dataType": "double",
             "sourceColumn": "nav",
             "summarizeBy": "sum",
-            "lineageTag": "dcfe8393-d200-409b-9fdc-77e7e5d40b2f"
+            "lineageTag": "86f40ad1-f13a-4582-b260-8e49aa2e5bf2"
           },
           {
             "name": "daily_return",
             "dataType": "double",
             "sourceColumn": "daily_return",
             "summarizeBy": "sum",
-            "lineageTag": "eff9a00e-128b-417d-ad39-02480f066a3c"
+            "lineageTag": "36f85b45-69a7-4d6d-8c72-5866be6483a6"
           }
         ],
         "partitions": [
@@ -228,105 +235,105 @@
       },
       {
         "name": "fact_transactions",
-        "lineageTag": "8143ccce-4695-4917-bb81-e89c73ab2935",
+        "lineageTag": "475ee3e7-9647-4abb-9389-076e82b2f868",
         "columns": [
           {
             "name": "tx_id",
             "dataType": "int64",
             "sourceColumn": "tx_id",
             "summarizeBy": "sum",
-            "lineageTag": "2b182f67-3db8-47aa-ac12-09336bb0e222"
+            "lineageTag": "8a946144-b369-42f5-babd-e1082804b10e"
           },
           {
             "name": "investor_id",
             "dataType": "string",
             "sourceColumn": "investor_id",
             "summarizeBy": "none",
-            "lineageTag": "87bc7f79-ab57-42c9-8963-0aed20ce63dd"
+            "lineageTag": "304f0263-5396-42d5-9652-9cc9c4c15e59"
           },
           {
             "name": "transaction_date",
             "dataType": "dateTime",
             "sourceColumn": "transaction_date",
             "summarizeBy": "none",
-            "lineageTag": "7e996233-56eb-48d2-a800-9ac4fd463c1f"
+            "lineageTag": "fac85565-4772-4d64-9b23-51130f68cab0"
           },
           {
             "name": "amfi_code",
             "dataType": "string",
             "sourceColumn": "amfi_code",
             "summarizeBy": "none",
-            "lineageTag": "eee960df-1e53-4002-bd81-2c7b2bc46826"
+            "lineageTag": "77778ff8-1278-425b-9e60-fba516ae29b4"
           },
           {
             "name": "transaction_type",
             "dataType": "string",
             "sourceColumn": "transaction_type",
             "summarizeBy": "none",
-            "lineageTag": "2532f4ad-568a-4f2a-935f-e09e6158a2b0"
+            "lineageTag": "82b9ac30-3da9-4c3f-a96a-17fe4c47c3df"
           },
           {
             "name": "amount_inr",
             "dataType": "int64",
             "sourceColumn": "amount_inr",
             "summarizeBy": "sum",
-            "lineageTag": "a4375f56-9be9-431f-8864-877a6d8b4ac9"
+            "lineageTag": "3ac4ce95-deb6-421a-900c-74dbb0ad38f2"
           },
           {
             "name": "state",
             "dataType": "string",
             "sourceColumn": "state",
             "summarizeBy": "none",
-            "lineageTag": "f8a8aa56-a1cf-43a0-8df2-3650edc94d67"
+            "lineageTag": "71947cc0-e8dc-4332-9708-ede47cc28c1e"
           },
           {
             "name": "city",
             "dataType": "string",
             "sourceColumn": "city",
             "summarizeBy": "none",
-            "lineageTag": "1313c9e5-a924-48e5-be0e-1082acfbd860"
+            "lineageTag": "e5b4b838-4bae-4544-8d9a-6678de934991"
           },
           {
             "name": "city_tier",
             "dataType": "string",
             "sourceColumn": "city_tier",
             "summarizeBy": "none",
-            "lineageTag": "29cf68ba-3d90-480e-99c3-e392cfc3b47c"
+            "lineageTag": "ddf22d9c-5fd8-4758-aa16-f99d6809cfba"
           },
           {
             "name": "age_group",
             "dataType": "string",
             "sourceColumn": "age_group",
             "summarizeBy": "none",
-            "lineageTag": "8f80e302-9258-4dee-85c0-5533cfa8fd06"
+            "lineageTag": "75419a49-7c24-4b1b-98a6-4fc21bd30684"
           },
           {
             "name": "gender",
             "dataType": "string",
             "sourceColumn": "gender",
             "summarizeBy": "none",
-            "lineageTag": "79451c47-be1f-40f8-95bb-6d5f4cdb3e47"
+            "lineageTag": "52e3f6c3-2abc-4e09-9a32-7f8a67260db7"
           },
           {
             "name": "annual_income_lakh",
             "dataType": "double",
             "sourceColumn": "annual_income_lakh",
             "summarizeBy": "sum",
-            "lineageTag": "4eb033b2-d37b-4d54-b33a-6e63490999ba"
+            "lineageTag": "bb19785d-8c9e-45ca-bbb1-4548080a21f9"
           },
           {
             "name": "payment_mode",
             "dataType": "string",
             "sourceColumn": "payment_mode",
             "summarizeBy": "none",
-            "lineageTag": "413fd36f-202a-44a2-a5ff-b805abf2c148"
+            "lineageTag": "81db1be9-b1ab-49d4-be8d-3d60aeb71378"
           },
           {
             "name": "kyc_status",
             "dataType": "string",
             "sourceColumn": "kyc_status",
             "summarizeBy": "none",
-            "lineageTag": "0d9d09ed-5b9c-4449-babf-fc931b1efe6e"
+            "lineageTag": "fa26d089-2904-4489-a083-cad595d96adc"
           }
         ],
         "partitions": [
@@ -351,215 +358,215 @@
             "name": "Total Transaction Amount (Cr)",
             "expression": "DIVIDE(SUM(fact_transactions[amount_inr]), 10000000)",
             "formatString": "#,##0.00",
-            "lineageTag": "502c7419-6fbe-41b2-b45d-e0f27d9cdae7"
+            "lineageTag": "d0dad798-7e56-42a3-83e6-8f0471c560a5"
           },
           {
             "name": "Avg SIP Ticket (INR)",
             "expression": "CALCULATE(AVERAGE(fact_transactions[amount_inr]), fact_transactions[transaction_type] = \"SIP\")",
             "formatString": "#,##0",
-            "lineageTag": "5af25639-c70c-488d-b8a1-8e167312d227"
+            "lineageTag": "c442efc2-e85e-4699-a5e5-32dc50e250e1"
           }
         ]
       },
       {
         "name": "fact_scorecard",
-        "lineageTag": "25ad21b5-95a8-4e6a-8d7c-9d0c8ee6bcf8",
+        "lineageTag": "da1b639e-5f33-47ee-8e19-ce40659cc245",
         "columns": [
           {
             "name": "overall_rank",
             "dataType": "int64",
             "sourceColumn": "overall_rank",
             "summarizeBy": "none",
-            "lineageTag": "278b4cf8-5e6a-486c-9e34-9e0d892b93a8"
+            "lineageTag": "79db8fae-359e-4a20-beb3-b3064cbe0e1d"
           },
           {
             "name": "amfi_code",
             "dataType": "string",
             "sourceColumn": "amfi_code",
             "summarizeBy": "none",
-            "lineageTag": "6793025c-e4a3-42a4-a655-3d8faa6a0272"
+            "lineageTag": "76535fc0-34e7-4832-855a-21bb59653f75"
           },
           {
             "name": "scheme_name",
             "dataType": "string",
             "sourceColumn": "scheme_name",
             "summarizeBy": "none",
-            "lineageTag": "f7069074-c25c-4db6-828f-90d01b982bdc"
+            "lineageTag": "02683103-81b1-4241-b005-4f75c18c95fa"
           },
           {
             "name": "fund_house",
             "dataType": "string",
             "sourceColumn": "fund_house",
             "summarizeBy": "none",
-            "lineageTag": "3b53099e-1004-4590-a851-aba8c7ec1a7d"
+            "lineageTag": "2f49946f-8dc4-4557-801a-6ff96bb426b5"
           },
           {
             "name": "category",
             "dataType": "string",
             "sourceColumn": "category",
             "summarizeBy": "none",
-            "lineageTag": "03c1979f-b7c8-4188-a0c5-2b01bdc886e9"
+            "lineageTag": "6b566eaf-8442-42c2-a425-d141a86707e5"
           },
           {
             "name": "sub_category",
             "dataType": "string",
             "sourceColumn": "sub_category",
             "summarizeBy": "none",
-            "lineageTag": "f72cceb5-6dfb-4021-a24f-4ef9e1655f47"
+            "lineageTag": "3812e561-8138-48a8-9594-1fb9c798e9ce"
           },
           {
             "name": "plan",
             "dataType": "string",
             "sourceColumn": "plan",
             "summarizeBy": "none",
-            "lineageTag": "a84492d7-02d2-4c49-bb29-e6f14c45bef8"
+            "lineageTag": "c5211ebd-9042-4e31-875e-31fefa28e081"
           },
           {
             "name": "risk_category",
             "dataType": "string",
             "sourceColumn": "risk_category",
             "summarizeBy": "none",
-            "lineageTag": "f5f1168e-9197-4813-bc0a-63f5dc821ca5"
+            "lineageTag": "84e29414-0af4-457b-a380-a5c8087698b4"
           },
           {
             "name": "expense_ratio_pct",
             "dataType": "double",
             "sourceColumn": "expense_ratio_pct",
             "summarizeBy": "sum",
-            "lineageTag": "ed3860d1-fabc-4ad6-b4b7-c487b112e35d"
+            "lineageTag": "d1d61914-ecb3-4aaf-a704-ee79c2612e6d"
           },
           {
             "name": "cagr_1yr_pct",
             "dataType": "double",
             "sourceColumn": "cagr_1yr_pct",
             "summarizeBy": "sum",
-            "lineageTag": "1b695d55-ab69-4688-9c95-b3199e2788d4"
+            "lineageTag": "4c6c2cbc-da56-4200-bc90-a51210757ae0"
           },
           {
             "name": "cagr_3yr_pct",
             "dataType": "double",
             "sourceColumn": "cagr_3yr_pct",
             "summarizeBy": "sum",
-            "lineageTag": "2cc57f6c-9aec-4c90-96ff-401ef2d845ce"
+            "lineageTag": "c10107a2-5767-4a61-af3c-d26648dafa3a"
           },
           {
             "name": "cagr_full_period_pct",
             "dataType": "double",
             "sourceColumn": "cagr_full_period_pct",
             "summarizeBy": "sum",
-            "lineageTag": "5b5a118b-74d3-4425-b37a-806c6a2fe7ae"
+            "lineageTag": "15cd182b-bcb5-460c-b217-a2718fb6e047"
           },
           {
             "name": "ann_std_dev_pct",
             "dataType": "double",
             "sourceColumn": "ann_std_dev_pct",
             "summarizeBy": "sum",
-            "lineageTag": "d8166805-4b49-44a1-b7b0-a65b9085930c"
+            "lineageTag": "edc1a3ee-3d77-401e-b6ea-917b2abe6f09"
           },
           {
             "name": "sharpe_ratio",
             "dataType": "double",
             "sourceColumn": "sharpe_ratio",
             "summarizeBy": "sum",
-            "lineageTag": "572887b1-a301-4c74-beb0-b494f6411357"
+            "lineageTag": "5d564902-0015-49e2-9aeb-b069fd882bc0"
           },
           {
             "name": "sortino_ratio",
             "dataType": "double",
             "sourceColumn": "sortino_ratio",
             "summarizeBy": "sum",
-            "lineageTag": "892576ba-78aa-491c-b8b8-3878caccff16"
+            "lineageTag": "5cbcc503-7995-4722-a54b-65c705a69cdf"
           },
           {
             "name": "alpha_pct",
             "dataType": "double",
             "sourceColumn": "alpha_pct",
             "summarizeBy": "sum",
-            "lineageTag": "9967c8ed-c7f3-4f72-978f-87ea321da984"
+            "lineageTag": "d3fa6b76-b5f6-4c68-9e74-978b8064f2a7"
           },
           {
             "name": "beta",
             "dataType": "double",
             "sourceColumn": "beta",
             "summarizeBy": "sum",
-            "lineageTag": "0ca00ed9-83ba-45b6-82aa-4dc567c805b8"
+            "lineageTag": "e1030f8f-571b-475d-a475-508196a4cced"
           },
           {
             "name": "tracking_error_nifty100_pct",
             "dataType": "double",
             "sourceColumn": "tracking_error_nifty100_pct",
             "summarizeBy": "sum",
-            "lineageTag": "e3135002-0505-4096-a7b6-3c88a377b539"
+            "lineageTag": "acc282d2-0deb-4b70-969b-788e4244be4e"
           },
           {
             "name": "tracking_error_nifty50_pct",
             "dataType": "double",
             "sourceColumn": "tracking_error_nifty50_pct",
             "summarizeBy": "sum",
-            "lineageTag": "6fcc4560-4a44-4c6c-a987-4bc8f8fd952f"
+            "lineageTag": "e738dfb9-624c-4dbc-8989-382a6be38c76"
           },
           {
             "name": "max_drawdown_pct",
             "dataType": "double",
             "sourceColumn": "max_drawdown_pct",
             "summarizeBy": "sum",
-            "lineageTag": "eb5c1ac3-adc9-4771-aa4c-63c32fafb2ba"
+            "lineageTag": "df3b13f9-fb60-470a-a193-f4b1027f1640"
           },
           {
             "name": "peak_date",
             "dataType": "string",
             "sourceColumn": "peak_date",
             "summarizeBy": "none",
-            "lineageTag": "44da6665-3ecb-4b02-85a5-413e724dc9c1"
+            "lineageTag": "5e9775bf-4853-48d8-8f44-b4160388f7fb"
           },
           {
             "name": "trough_date",
             "dataType": "string",
             "sourceColumn": "trough_date",
             "summarizeBy": "none",
-            "lineageTag": "71c79a23-000c-4476-ace2-40b7608e964f"
+            "lineageTag": "3bb21873-d9a2-4b11-8288-85dcbf76c194"
           },
           {
             "name": "rank_3yr_return",
             "dataType": "double",
             "sourceColumn": "rank_3yr_return",
             "summarizeBy": "sum",
-            "lineageTag": "644c5516-dcda-47e2-a292-6ea6d83d192e"
+            "lineageTag": "debfe260-9ab2-45b9-9014-d15cd07bc549"
           },
           {
             "name": "rank_sharpe",
             "dataType": "double",
             "sourceColumn": "rank_sharpe",
             "summarizeBy": "sum",
-            "lineageTag": "03a7bb82-7e79-41ee-a32b-b904b40fdf66"
+            "lineageTag": "6ab61e25-0854-4e32-9c6b-e5593f5f45ba"
           },
           {
             "name": "rank_alpha",
             "dataType": "double",
             "sourceColumn": "rank_alpha",
             "summarizeBy": "sum",
-            "lineageTag": "519fcca1-84f8-4cd0-bed8-d1f615f19957"
+            "lineageTag": "291cf75b-cfbb-4bca-af05-4554c6580b59"
           },
           {
             "name": "rank_expense_inv",
             "dataType": "double",
             "sourceColumn": "rank_expense_inv",
             "summarizeBy": "sum",
-            "lineageTag": "410d7952-c737-496e-8b3a-787f28eeab43"
+            "lineageTag": "c7a735ca-3f0a-4e89-b73c-c5b2328e721c"
           },
           {
             "name": "rank_max_dd_inv",
             "dataType": "double",
             "sourceColumn": "rank_max_dd_inv",
             "summarizeBy": "sum",
-            "lineageTag": "0a302463-7ad5-4080-a8b8-9e7bed12d553"
+            "lineageTag": "5e8fbce3-fe71-4dac-a573-a41506b866c8"
           },
           {
             "name": "composite_score",
             "dataType": "double",
             "sourceColumn": "composite_score",
             "summarizeBy": "sum",
-            "lineageTag": "7ab5e1e3-578a-4e22-9ad9-f2458fb796e7"
+            "lineageTag": "0bd4ec77-c38c-4ea3-945b-a435d885b0c3"
           }
         ],
         "partitions": [
@@ -582,161 +589,161 @@
       },
       {
         "name": "fact_performance",
-        "lineageTag": "f15a1827-a9fc-4d72-a9a9-d92b8f91f8ac",
+        "lineageTag": "89c39906-541d-41a4-8190-1bd0cffac17f",
         "columns": [
           {
             "name": "amfi_code",
             "dataType": "string",
             "sourceColumn": "amfi_code",
             "summarizeBy": "none",
-            "lineageTag": "237ad67c-003b-4abc-9e85-8482a14b3a57"
+            "lineageTag": "96e3e1e2-ade9-427c-9d2c-2ca3d91875e3"
           },
           {
             "name": "scheme_name",
             "dataType": "string",
             "sourceColumn": "scheme_name",
             "summarizeBy": "none",
-            "lineageTag": "0fbf3380-cd38-4640-a238-bfbe34c87d30"
+            "lineageTag": "998af90a-9b6f-4f15-8a00-4287a96bc81c"
           },
           {
             "name": "fund_house",
             "dataType": "string",
             "sourceColumn": "fund_house",
             "summarizeBy": "none",
-            "lineageTag": "a984d016-2c31-4ca6-808e-e8995280401c"
+            "lineageTag": "58de16e4-4e05-4f4d-a1ad-12d3aeb4f6f0"
           },
           {
             "name": "category",
             "dataType": "string",
             "sourceColumn": "category",
             "summarizeBy": "none",
-            "lineageTag": "1db3dcd7-d69f-4a21-9f11-b7bae73fa1fb"
+            "lineageTag": "30ec0240-bd5a-482a-9c2e-812d9c04f774"
           },
           {
             "name": "plan",
             "dataType": "string",
             "sourceColumn": "plan",
             "summarizeBy": "none",
-            "lineageTag": "2fa6fef2-e20c-46e1-8164-193d402f13c0"
+            "lineageTag": "198bd239-f0f8-4941-9ae9-6c8ee0467cfa"
           },
           {
             "name": "return_1yr_pct",
             "dataType": "double",
             "sourceColumn": "return_1yr_pct",
             "summarizeBy": "sum",
-            "lineageTag": "563edbd7-8987-4223-be3a-ffe711d32e50"
+            "lineageTag": "de48b210-e270-44c5-8bd5-0fd87a1e55d8"
           },
           {
             "name": "return_3yr_pct",
             "dataType": "double",
             "sourceColumn": "return_3yr_pct",
             "summarizeBy": "sum",
-            "lineageTag": "3f93823d-6d8e-4afe-ae24-bd58500f3bcf"
+            "lineageTag": "e0247893-2693-4841-8e75-e2c1fb117683"
           },
           {
             "name": "return_5yr_pct",
             "dataType": "double",
             "sourceColumn": "return_5yr_pct",
             "summarizeBy": "sum",
-            "lineageTag": "955ea15c-303b-413a-86f0-0994a1258ad5"
+            "lineageTag": "469582c5-5329-424b-84cc-a7a676e149f9"
           },
           {
             "name": "benchmark_3yr_pct",
             "dataType": "double",
             "sourceColumn": "benchmark_3yr_pct",
             "summarizeBy": "sum",
-            "lineageTag": "3b20e8f3-fc6a-4703-afcf-61236e95cf03"
+            "lineageTag": "0503ad6d-e9b2-4b0d-a76b-e9202e711e29"
           },
           {
             "name": "alpha",
             "dataType": "double",
             "sourceColumn": "alpha",
             "summarizeBy": "sum",
-            "lineageTag": "8552429d-27a1-4fa4-895e-9b445537a8a1"
+            "lineageTag": "9d87a610-af35-402f-9c65-aef30d94e102"
           },
           {
             "name": "beta",
             "dataType": "double",
             "sourceColumn": "beta",
             "summarizeBy": "sum",
-            "lineageTag": "c8780d8b-2112-4c14-bf6a-bc24da6f1b2a"
+            "lineageTag": "3d5e9224-f9ef-4629-a9d9-6c009a022563"
           },
           {
             "name": "sharpe_ratio",
             "dataType": "double",
             "sourceColumn": "sharpe_ratio",
             "summarizeBy": "sum",
-            "lineageTag": "81768d52-d35b-4b4c-afc8-4fdc242ca777"
+            "lineageTag": "df5e3041-07dc-472f-8534-38eea464ddc2"
           },
           {
             "name": "sortino_ratio",
             "dataType": "double",
             "sourceColumn": "sortino_ratio",
             "summarizeBy": "sum",
-            "lineageTag": "91192b8f-747d-43a8-af74-00f2fc620020"
+            "lineageTag": "3c83f96f-577b-45a3-aa06-d03613ec0934"
           },
           {
             "name": "std_dev_ann_pct",
             "dataType": "double",
             "sourceColumn": "std_dev_ann_pct",
             "summarizeBy": "sum",
-            "lineageTag": "d6767d18-b409-4e80-ad2b-b43445363465"
+            "lineageTag": "3357be19-207d-44ba-857c-561e4a86586d"
           },
           {
             "name": "max_drawdown_pct",
             "dataType": "double",
             "sourceColumn": "max_drawdown_pct",
             "summarizeBy": "sum",
-            "lineageTag": "e2d73830-3a4c-456e-9d1b-e1c405df5fd7"
+            "lineageTag": "f94e31b1-a0ff-4a7f-b6b3-fa0eaedd8d87"
           },
           {
             "name": "aum_crore",
             "dataType": "int64",
             "sourceColumn": "aum_crore",
             "summarizeBy": "sum",
-            "lineageTag": "86ec2aa1-0890-40c4-acbc-95587504de75"
+            "lineageTag": "b7372f4d-3a0e-45aa-89b4-a5f2693fec49"
           },
           {
             "name": "expense_ratio_pct",
             "dataType": "double",
             "sourceColumn": "expense_ratio_pct",
             "summarizeBy": "sum",
-            "lineageTag": "156a960b-b287-4c18-a95e-77b3533d0349"
+            "lineageTag": "9494e97a-d436-4911-b1a2-17df8af141e1"
           },
           {
             "name": "morningstar_rating",
             "dataType": "int64",
             "sourceColumn": "morningstar_rating",
             "summarizeBy": "sum",
-            "lineageTag": "53ac097a-c21d-462d-a70a-5777ffe7b3c3"
+            "lineageTag": "5be2f441-c4d4-462a-ba2e-fadbc909215b"
           },
           {
             "name": "risk_grade",
             "dataType": "string",
             "sourceColumn": "risk_grade",
             "summarizeBy": "none",
-            "lineageTag": "3e498745-e031-41fc-9e8e-2a8bb59b5ad8"
+            "lineageTag": "6d12e6f7-633d-40db-96e7-f32776a0db51"
           },
           {
             "name": "is_negative_sharpe",
             "dataType": "int64",
             "sourceColumn": "is_negative_sharpe",
             "summarizeBy": "sum",
-            "lineageTag": "fcd170c0-eba3-4161-9fcc-aa07a0d979f5"
+            "lineageTag": "8d3eafb5-e6f5-4d82-91d2-f5938177564e"
           },
           {
             "name": "is_expense_out_of_range",
             "dataType": "int64",
             "sourceColumn": "is_expense_out_of_range",
             "summarizeBy": "sum",
-            "lineageTag": "7481c8cc-a2e1-4d7b-9658-f4b27253f12d"
+            "lineageTag": "f8103072-7fdd-4c65-b366-b4d6d4e04125"
           },
           {
             "name": "is_high_sharpe_outlier",
             "dataType": "int64",
             "sourceColumn": "is_high_sharpe_outlier",
             "summarizeBy": "sum",
-            "lineageTag": "437d0e47-e3de-48a1-aeec-a3f9a2b13aa3"
+            "lineageTag": "bce03d9c-1ce3-40a5-83cd-76a33e9c053a"
           }
         ],
         "partitions": [
@@ -759,42 +766,42 @@
       },
       {
         "name": "fact_aum",
-        "lineageTag": "c1c26c59-e243-4e8f-9379-a874a8f48590",
+        "lineageTag": "3516c7dd-3508-4395-9ea4-ed210b0f58aa",
         "columns": [
           {
             "name": "date",
             "dataType": "dateTime",
             "sourceColumn": "date",
             "summarizeBy": "none",
-            "lineageTag": "575a08c0-a594-4da0-9a2c-fd7f999a5cd0"
+            "lineageTag": "3743b2e1-a914-47fb-842f-3ae56b88df1d"
           },
           {
             "name": "fund_house",
             "dataType": "string",
             "sourceColumn": "fund_house",
             "summarizeBy": "none",
-            "lineageTag": "e6f0b1d7-bba9-4c2e-ad25-de1232dfd2eb"
+            "lineageTag": "0835c6e8-7682-4ebb-9bec-d3677f2bf85c"
           },
           {
             "name": "aum_lakh_crore",
             "dataType": "double",
             "sourceColumn": "aum_lakh_crore",
             "summarizeBy": "sum",
-            "lineageTag": "36b7c790-016c-4c25-9f10-6247f8c450c7"
+            "lineageTag": "e2eb718e-e88d-4462-bf2a-8da7ba9937f7"
           },
           {
             "name": "aum_crore",
             "dataType": "int64",
             "sourceColumn": "aum_crore",
             "summarizeBy": "sum",
-            "lineageTag": "68e01cfe-2ef0-4364-9cae-4fb564708c40"
+            "lineageTag": "8c53b523-adf9-4166-ba37-00536398028e"
           },
           {
             "name": "num_schemes",
             "dataType": "int64",
             "sourceColumn": "num_schemes",
             "summarizeBy": "sum",
-            "lineageTag": "86f08a94-16c3-498b-b065-004aade8f76c"
+            "lineageTag": "3cc9d16c-f8a7-4c22-a996-30c01bf8f22c"
           }
         ],
         "partitions": [
@@ -819,68 +826,68 @@
             "name": "Latest Total Top10 AUM (L Cr)",
             "expression": "CALCULATE(SUM(fact_aum[aum_lakh_crore]), LASTDATE(fact_aum[date]))",
             "formatString": "#,##0.00",
-            "lineageTag": "b678e1b7-afe4-4fd3-8c19-4c368927903c"
+            "lineageTag": "580a7560-e836-46f1-9666-6bc50c70db8e"
           },
           {
             "name": "Latest Top10 Schemes Count",
             "expression": "CALCULATE(SUM(fact_aum[num_schemes]), LASTDATE(fact_aum[date]))",
             "formatString": "#,##0",
-            "lineageTag": "5b796375-cba0-447b-bfaa-383c426d21b5"
+            "lineageTag": "17f85614-e72e-4bf9-afa6-ffc8089ff6dc"
           }
         ]
       },
       {
         "name": "fact_sip_industry",
-        "lineageTag": "00cc0e43-9060-4699-a7b3-805ce3897c35",
+        "lineageTag": "4d74708a-9c0e-4307-96d8-b29cd216cf08",
         "columns": [
           {
             "name": "month",
             "dataType": "string",
             "sourceColumn": "month",
             "summarizeBy": "none",
-            "lineageTag": "3899ffb8-321b-4b5e-935f-853f16579cb9"
+            "lineageTag": "5706e7f6-ca35-4d52-a4b3-13becdbd0e24"
           },
           {
             "name": "sip_inflow_crore",
             "dataType": "int64",
             "sourceColumn": "sip_inflow_crore",
             "summarizeBy": "sum",
-            "lineageTag": "4ac89a3c-1034-4355-afd8-b4f56e34e05f"
+            "lineageTag": "600f265a-037c-42e2-a31f-f46de2d2c3d7"
           },
           {
             "name": "active_sip_accounts_crore",
             "dataType": "double",
             "sourceColumn": "active_sip_accounts_crore",
             "summarizeBy": "sum",
-            "lineageTag": "ec1e88a7-b186-452c-b5b7-7b2a6c3d58a5"
+            "lineageTag": "c605f600-0429-4288-8194-f18d5c26245b"
           },
           {
             "name": "new_sip_accounts_lakh",
             "dataType": "double",
             "sourceColumn": "new_sip_accounts_lakh",
             "summarizeBy": "sum",
-            "lineageTag": "e33e1cd1-0ed1-4799-b956-691c6fa6ba43"
+            "lineageTag": "f29a5032-4052-46be-b564-2723a10940d1"
           },
           {
             "name": "sip_aum_lakh_crore",
             "dataType": "double",
             "sourceColumn": "sip_aum_lakh_crore",
             "summarizeBy": "sum",
-            "lineageTag": "4645399e-13bf-430e-8116-a8fa8f1c0554"
+            "lineageTag": "40ae8eab-0857-4e70-8c8f-0535ec7a0adb"
           },
           {
             "name": "yoy_growth_pct",
             "dataType": "double",
             "sourceColumn": "yoy_growth_pct",
             "summarizeBy": "sum",
-            "lineageTag": "c8d8281e-2bfe-452b-9fb2-9d60b1c77967"
+            "lineageTag": "cd8ec07b-b472-48dd-a465-c92ac4c505fc"
           },
           {
             "name": "is_new_sip_spike",
             "dataType": "int64",
             "sourceColumn": "is_new_sip_spike",
             "summarizeBy": "sum",
-            "lineageTag": "e386d49c-fb05-4a48-a08a-64e5fb343008"
+            "lineageTag": "94e7e40a-6606-4386-a84d-abb5682be461"
           }
         ],
         "partitions": [
@@ -905,34 +912,34 @@
             "name": "Peak Monthly SIP Inflow (Cr)",
             "expression": "MAX(fact_sip_industry[sip_inflow_crore])",
             "formatString": "#,##0",
-            "lineageTag": "f234371f-65b2-4ccf-a542-2376ec13f306"
+            "lineageTag": "e4b04b4f-1839-4427-9daf-96a10d4c818b"
           }
         ]
       },
       {
         "name": "fact_category_inflows",
-        "lineageTag": "eccca7f1-c972-4f53-aaf7-005ee75943ef",
+        "lineageTag": "99aefe29-b571-4bf6-a2de-74e1e9d36004",
         "columns": [
           {
             "name": "month",
             "dataType": "string",
             "sourceColumn": "month",
             "summarizeBy": "none",
-            "lineageTag": "107e48ff-5139-4f6d-8ccd-531a18428228"
+            "lineageTag": "8a6cc9c4-6b97-47bc-9223-c2ff8f7649e3"
           },
           {
             "name": "category",
             "dataType": "string",
             "sourceColumn": "category",
             "summarizeBy": "none",
-            "lineageTag": "90e4bb43-572c-42b1-b4ce-d095348696fa"
+            "lineageTag": "c600cbfb-d11f-4d13-b980-726189f04b8f"
           },
           {
             "name": "net_inflow_crore",
             "dataType": "double",
             "sourceColumn": "net_inflow_crore",
             "summarizeBy": "sum",
-            "lineageTag": "48395a17-c45b-4082-abfd-399dd594c9d8"
+            "lineageTag": "a21cd0a2-be41-4137-8c18-18c065bb34ea"
           }
         ],
         "partitions": [
@@ -955,49 +962,49 @@
       },
       {
         "name": "fact_folio_count",
-        "lineageTag": "e9393150-5faf-4737-b357-03d4bb6cbf0d",
+        "lineageTag": "be350c42-ad30-44b6-a43f-626ddeebb41d",
         "columns": [
           {
             "name": "month",
             "dataType": "string",
             "sourceColumn": "month",
             "summarizeBy": "none",
-            "lineageTag": "cf523867-9854-4415-a992-e2af8ee4ae8f"
+            "lineageTag": "0fea3584-a43e-4fe9-92c2-dd5125077a31"
           },
           {
             "name": "total_folios_crore",
             "dataType": "double",
             "sourceColumn": "total_folios_crore",
             "summarizeBy": "sum",
-            "lineageTag": "6b3af4a8-218f-4e38-951a-783425016b2f"
+            "lineageTag": "dc12bdb1-1298-4453-8e30-1475fc303441"
           },
           {
             "name": "equity_folios_crore",
             "dataType": "double",
             "sourceColumn": "equity_folios_crore",
             "summarizeBy": "sum",
-            "lineageTag": "be5dcee4-e185-492a-bd04-ea2618af84dd"
+            "lineageTag": "d22cf96d-a1c7-46fc-b2a6-4c00cb627614"
           },
           {
             "name": "debt_folios_crore",
             "dataType": "double",
             "sourceColumn": "debt_folios_crore",
             "summarizeBy": "sum",
-            "lineageTag": "ea1cdcff-293d-4844-b92e-ca5d1d585aa7"
+            "lineageTag": "2861a665-b89b-4d5d-bbce-1a72b542a820"
           },
           {
             "name": "hybrid_folios_crore",
             "dataType": "double",
             "sourceColumn": "hybrid_folios_crore",
             "summarizeBy": "sum",
-            "lineageTag": "9a3f6eb8-023f-4a5a-830e-910ee732c8bc"
+            "lineageTag": "3fcb832d-4ef9-42a8-91a7-12a3ab8cab1a"
           },
           {
             "name": "others_folios_crore",
             "dataType": "double",
             "sourceColumn": "others_folios_crore",
             "summarizeBy": "sum",
-            "lineageTag": "56c9c822-6d54-47e4-a1bb-a9eae8a96888"
+            "lineageTag": "09e7782c-bf8a-4c4c-ad69-7800f502bd97"
           }
         ],
         "partitions": [
@@ -1020,28 +1027,28 @@
       },
       {
         "name": "fact_benchmarks",
-        "lineageTag": "ece6cbc2-f718-4fd2-9be9-a0edb2340b30",
+        "lineageTag": "36d7eb13-a85f-42e5-89fd-37a544c4743f",
         "columns": [
           {
             "name": "date",
             "dataType": "dateTime",
             "sourceColumn": "date",
             "summarizeBy": "none",
-            "lineageTag": "bdf9fad9-e2f2-4ca9-ba92-62c2f31b20b8"
+            "lineageTag": "62f3e387-2ef6-4603-afc6-69aa7077883d"
           },
           {
             "name": "index_name",
             "dataType": "string",
             "sourceColumn": "index_name",
             "summarizeBy": "none",
-            "lineageTag": "e365a8d7-e745-431c-a52e-9b7d462296ab"
+            "lineageTag": "ae9d769f-8bce-4d8f-a91a-9db70395e4a8"
           },
           {
             "name": "close_value",
             "dataType": "double",
             "sourceColumn": "close_value",
             "summarizeBy": "sum",
-            "lineageTag": "c8c379ae-48d6-408c-ae86-21d634c202fe"
+            "lineageTag": "9cc843fd-b014-4c63-8e84-20507f602806"
           }
         ],
         "partitions": [
@@ -1064,63 +1071,63 @@
       },
       {
         "name": "fact_holdings",
-        "lineageTag": "bbd99b1b-6ea2-4b27-822f-c85d8e267363",
+        "lineageTag": "8516dc08-4c02-4f6e-b9f2-af24f66a69a8",
         "columns": [
           {
             "name": "amfi_code",
             "dataType": "string",
             "sourceColumn": "amfi_code",
             "summarizeBy": "none",
-            "lineageTag": "9fb36667-fc3b-469b-a9e7-e6b3a2d96c2e"
+            "lineageTag": "5e961a4e-6231-4cc1-bdfe-4ccf7699935b"
           },
           {
             "name": "stock_symbol",
             "dataType": "string",
             "sourceColumn": "stock_symbol",
             "summarizeBy": "none",
-            "lineageTag": "27f73560-055b-4450-847a-a72359de0adc"
+            "lineageTag": "21b83153-d97c-4360-a3ad-628a912716a8"
           },
           {
             "name": "stock_name",
             "dataType": "string",
             "sourceColumn": "stock_name",
             "summarizeBy": "none",
-            "lineageTag": "e9cf4795-7277-40ec-9126-8229ab3a8039"
+            "lineageTag": "525c6d16-1b25-4dc3-aa58-d8998a464425"
           },
           {
             "name": "sector",
             "dataType": "string",
             "sourceColumn": "sector",
             "summarizeBy": "none",
-            "lineageTag": "1cc6eb8c-24f2-4225-990c-405c125038f7"
+            "lineageTag": "f71d9440-e4d4-4507-a324-41958c47764d"
           },
           {
             "name": "weight_pct",
             "dataType": "double",
             "sourceColumn": "weight_pct",
             "summarizeBy": "sum",
-            "lineageTag": "909763db-ae59-4361-baa8-a8b40e0100a5"
+            "lineageTag": "0c88dd7f-48b6-4be5-914b-0401526c0625"
           },
           {
             "name": "market_value_cr",
             "dataType": "double",
             "sourceColumn": "market_value_cr",
             "summarizeBy": "sum",
-            "lineageTag": "e8eb20fe-73a8-4e16-ae4b-f0acb2a3343f"
+            "lineageTag": "c8b5abce-32fb-44cc-ab94-2f041bcded78"
           },
           {
             "name": "current_price_inr",
             "dataType": "double",
             "sourceColumn": "current_price_inr",
             "summarizeBy": "sum",
-            "lineageTag": "e07ba72a-535e-4740-8980-20ea4c292e56"
+            "lineageTag": "5b12258d-c7de-4fa2-8dc6-1ddb5b2a45a3"
           },
           {
             "name": "portfolio_date",
             "dataType": "dateTime",
             "sourceColumn": "portfolio_date",
             "summarizeBy": "none",
-            "lineageTag": "a0b2af30-f0a2-4b65-90e7-605152ab9198"
+            "lineageTag": "c8601a69-9c15-4a36-bc5a-54d32096daac"
           }
         ],
         "partitions": [
@@ -1144,7 +1151,7 @@
     ],
     "relationships": [
       {
-        "name": "6e6039d1-3485-4b00-8444-f248c7d0e6fd",
+        "name": "254246f2-4e38-41bf-945a-563153c473c5",
         "fromTable": "fact_nav",
         "fromColumn": "amfi_code",
         "toTable": "dim_fund",
@@ -1152,7 +1159,7 @@
         "crossFilteringBehavior": "oneDirection"
       },
       {
-        "name": "fcf78739-5cb0-4748-b9bd-dcca5ab0e989",
+        "name": "43f43860-041b-4827-bd43-3f02c863e906",
         "fromTable": "fact_transactions",
         "fromColumn": "amfi_code",
         "toTable": "dim_fund",
@@ -1160,7 +1167,7 @@
         "crossFilteringBehavior": "oneDirection"
       },
       {
-        "name": "2e3d9cf1-d5c4-400a-a49b-13cca3b904b9",
+        "name": "1767dcb9-2f2b-4d08-b2ac-e0df248c1087",
         "fromTable": "fact_scorecard",
         "fromColumn": "amfi_code",
         "toTable": "dim_fund",
@@ -1168,7 +1175,7 @@
         "crossFilteringBehavior": "oneDirection"
       },
       {
-        "name": "bc302c3e-d240-46a8-8171-d0286e810b8c",
+        "name": "67c7472b-df23-49a6-8f56-c3cbd79dbce6",
         "fromTable": "fact_performance",
         "fromColumn": "amfi_code",
         "toTable": "dim_fund",
@@ -1176,7 +1183,7 @@
         "crossFilteringBehavior": "oneDirection"
       },
       {
-        "name": "05487b1d-82a4-467e-a72b-8526e5dae31c",
+        "name": "1d0c2ead-7546-417f-985c-ebf0239468e6",
         "fromTable": "fact_holdings",
         "fromColumn": "amfi_code",
         "toTable": "dim_fund",
@@ -1184,7 +1191,7 @@
         "crossFilteringBehavior": "oneDirection"
       },
       {
-        "name": "15d0d263-ced7-43a9-a04a-b2838d7002be",
+        "name": "e8bd4b8e-12fa-4077-81b5-962ebb5d3efe",
         "fromTable": "fact_nav",
         "fromColumn": "nav_date",
         "toTable": "dim_date",
@@ -1192,7 +1199,7 @@
         "crossFilteringBehavior": "oneDirection"
       },
       {
-        "name": "4ebb6c1c-7fd0-4890-995f-792e7d364e77",
+        "name": "98ffa17f-8ca5-47cf-90f4-46a2f27cab4f",
         "fromTable": "fact_transactions",
         "fromColumn": "transaction_date",
         "toTable": "dim_date",
@@ -1200,7 +1207,7 @@
         "crossFilteringBehavior": "oneDirection"
       },
       {
-        "name": "5d210bd7-3a3a-45c6-8bc3-2af0b926c50a",
+        "name": "4ed48b32-45c4-4a0d-8cc1-a64a8f9cb0ef",
         "fromTable": "fact_aum",
         "fromColumn": "date",
         "toTable": "dim_date",
@@ -1208,7 +1215,7 @@
         "crossFilteringBehavior": "oneDirection"
       },
       {
-        "name": "aa23703f-38a3-4210-8897-98a7a6886878",
+        "name": "658fa853-d43f-4be4-95b8-c60296d833aa",
         "fromTable": "fact_benchmarks",
         "fromColumn": "date",
         "toTable": "dim_date",
