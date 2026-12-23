@@ -150,7 +150,7 @@ def build_page2(out_path: Path) -> None:
         [
             f"#{int(r['overall_rank'])}",
             str(r["amfi_code"]),
-            _short_scheme(r["scheme_name"], 30),
+            _short_scheme(r["scheme_name"], 26),
             str(r["sub_category"]),
             str(r["plan"]),
             f"{r['cagr_3yr_pct']:.2f}%",
@@ -161,9 +161,10 @@ def build_page2(out_path: Path) -> None:
         ]
         for _, r in top8.iterrows()
     ]
-    tbl = ax3.table(cellText=cell_text, colLabels=col_labels, loc="center", cellLoc="center")
+    col_widths = [0.05, 0.07, 0.26, 0.11, 0.07, 0.09, 0.07, 0.08, 0.09, 0.07]
+    tbl = ax3.table(cellText=cell_text, colLabels=col_labels, colWidths=col_widths, loc="center", cellLoc="center")
     tbl.auto_set_font_size(False)
-    tbl.set_fontsize(8.5)
+    tbl.set_fontsize(8.0)
     tbl.scale(1.0, 1.35)
     for (r_i, _), cell in tbl.get_celld().items():
         if r_i == 0:
@@ -248,7 +249,7 @@ def build_page4(out_path: Path) -> None:
         "Page 4: SIP & Market Trends — Dual-Axis Nifty 50, Category Heatmap & FY25 Leaders",
         "Slicers: Calendar Year (2022–2025) | Flow Category | Benchmark Index",
     )
-    gs = gridspec.GridSpec(3, 4, figure=fig, top=0.89, bottom=0.08, left=0.12, right=0.95, hspace=0.48, wspace=0.42, height_ratios=[0.9, 1.85, 1.85])
+    gs = gridspec.GridSpec(3, 4, figure=fig, top=0.89, bottom=0.08, left=0.11, right=0.97, hspace=0.48, wspace=0.62, height_ratios=[0.9, 1.85, 1.85])
 
     top5_cat = cat.groupby("category", as_index=False)["net_inflow_crore"].sum().sort_values("net_inflow_crore", ascending=False).head(5)
     _add_kpi_card(fig.add_subplot(gs[0, 0]), "SIP Peak (Dec 2025)", f"₹{sip['sip_inflow_crore'].max():,.0f} Cr", "+169% vs Jan 2022 ₹11,517 Cr", BLUE)
