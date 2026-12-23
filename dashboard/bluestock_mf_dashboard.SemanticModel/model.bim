@@ -1,0 +1,1220 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "discourageImplicitMeasures": true,
+    "tables": [
+      {
+        "name": "dim_date",
+        "lineageTag": "8cb0634f-b192-49fd-838c-8a81e55a0ac6",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "isKey": true,
+            "formatString": "yyyy-mm-dd",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "lineageTag": "fb59f085-d1fb-491c-a157-ca725d75d99f"
+          },
+          {
+            "name": "Year",
+            "type": "calculated",
+            "dataType": "int64",
+            "expression": "YEAR(dim_date[Date])",
+            "summarizeBy": "none",
+            "lineageTag": "681feb19-652c-4224-becc-c8054080cf57"
+          },
+          {
+            "name": "YearMonth",
+            "type": "calculated",
+            "dataType": "string",
+            "expression": "FORMAT(dim_date[Date], \"yyyy-MM\")",
+            "summarizeBy": "none",
+            "lineageTag": "dfa44fe3-3113-49dd-a6de-f1f081970fb5"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date-Partition",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "CALENDAR(DATE(2022, 1, 1), DATE(2026, 6, 30))"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_fund",
+        "lineageTag": "955dbb22-16c0-4606-9095-f946c44fe0a4",
+        "columns": [
+          {
+            "name": "amfi_code",
+            "dataType": "string",
+            "sourceColumn": "amfi_code",
+            "summarizeBy": "none",
+            "lineageTag": "051fff07-8910-4b67-90da-738a15a735e9"
+          },
+          {
+            "name": "fund_house",
+            "dataType": "string",
+            "sourceColumn": "fund_house",
+            "summarizeBy": "none",
+            "lineageTag": "9bcc1c1d-05ee-406b-b38f-8f0523737815"
+          },
+          {
+            "name": "scheme_name",
+            "dataType": "string",
+            "sourceColumn": "scheme_name",
+            "summarizeBy": "none",
+            "lineageTag": "0867bd9b-14e4-422b-aa60-9c65eb68182b"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none",
+            "lineageTag": "8b5e4978-475a-4b16-87cf-cec6f9201497"
+          },
+          {
+            "name": "sub_category",
+            "dataType": "string",
+            "sourceColumn": "sub_category",
+            "summarizeBy": "none",
+            "lineageTag": "c1577a81-1548-4ea9-b578-f829bb9fe95a"
+          },
+          {
+            "name": "plan",
+            "dataType": "string",
+            "sourceColumn": "plan",
+            "summarizeBy": "none",
+            "lineageTag": "6d1c2b6d-ea84-42f7-9dfe-38d138ad1847"
+          },
+          {
+            "name": "launch_date",
+            "dataType": "string",
+            "sourceColumn": "launch_date",
+            "summarizeBy": "none",
+            "lineageTag": "d7333473-4e37-4ccd-93e4-835b3b4c68f0"
+          },
+          {
+            "name": "benchmark",
+            "dataType": "string",
+            "sourceColumn": "benchmark",
+            "summarizeBy": "none",
+            "lineageTag": "f35ad4ab-69f8-4484-8157-7c4f66f83d1a"
+          },
+          {
+            "name": "expense_ratio_pct",
+            "dataType": "double",
+            "sourceColumn": "expense_ratio_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "b7804742-e083-431b-bf60-719629c9450d"
+          },
+          {
+            "name": "exit_load_pct",
+            "dataType": "double",
+            "sourceColumn": "exit_load_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "f43b3eff-3e15-47c8-af7f-1fdecb1db66f"
+          },
+          {
+            "name": "min_sip_amount",
+            "dataType": "int64",
+            "sourceColumn": "min_sip_amount",
+            "summarizeBy": "sum",
+            "lineageTag": "065fda6a-f5c3-4eb7-af0e-759e86441085"
+          },
+          {
+            "name": "min_lumpsum_amount",
+            "dataType": "int64",
+            "sourceColumn": "min_lumpsum_amount",
+            "summarizeBy": "sum",
+            "lineageTag": "a88eb52a-b459-4291-a809-c0ac056d7f60"
+          },
+          {
+            "name": "fund_manager",
+            "dataType": "string",
+            "sourceColumn": "fund_manager",
+            "summarizeBy": "none",
+            "lineageTag": "5462264a-2f20-48b2-80cd-936287bf8773"
+          },
+          {
+            "name": "risk_category",
+            "dataType": "string",
+            "sourceColumn": "risk_category",
+            "summarizeBy": "none",
+            "lineageTag": "13c2e8e2-e213-4348-b04c-be2aadf28601"
+          },
+          {
+            "name": "sebi_category_code",
+            "dataType": "string",
+            "sourceColumn": "sebi_category_code",
+            "summarizeBy": "none",
+            "lineageTag": "45fcbbd9-d162-4741-b9ab-c4e134ff8a3b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_fund-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\clean_fund_master.csv\"),[Delimiter=\",\", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"amfi_code\", type text}, {\"fund_house\", type text}, {\"scheme_name\", type text}, {\"category\", type text}, {\"sub_category\", type text}, {\"plan\", type text}, {\"launch_date\", type text}, {\"benchmark\", type text}, {\"expense_ratio_pct\", type number}, {\"exit_load_pct\", type number}, {\"min_sip_amount\", Int64.Type}, {\"min_lumpsum_amount\", Int64.Type}, {\"fund_manager\", type text}, {\"risk_category\", type text}, {\"sebi_category_code\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_nav",
+        "lineageTag": "843d4565-aac9-46ba-ae82-45263c62c522",
+        "columns": [
+          {
+            "name": "amfi_code",
+            "dataType": "string",
+            "sourceColumn": "amfi_code",
+            "summarizeBy": "none",
+            "lineageTag": "6b38f4d8-a6b3-431f-a208-7dda1064508e"
+          },
+          {
+            "name": "nav_date",
+            "dataType": "dateTime",
+            "sourceColumn": "nav_date",
+            "summarizeBy": "none",
+            "lineageTag": "82b2f401-cecd-45b0-8362-ba6d65e35700"
+          },
+          {
+            "name": "nav",
+            "dataType": "double",
+            "sourceColumn": "nav",
+            "summarizeBy": "sum",
+            "lineageTag": "dcfe8393-d200-409b-9fdc-77e7e5d40b2f"
+          },
+          {
+            "name": "daily_return",
+            "dataType": "double",
+            "sourceColumn": "daily_return",
+            "summarizeBy": "sum",
+            "lineageTag": "eff9a00e-128b-417d-ad39-02480f066a3c"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_nav-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\clean_nav.csv\"),[Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"amfi_code\", type text}, {\"nav_date\", type date}, {\"nav\", type number}, {\"daily_return\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_transactions",
+        "lineageTag": "8143ccce-4695-4917-bb81-e89c73ab2935",
+        "columns": [
+          {
+            "name": "tx_id",
+            "dataType": "int64",
+            "sourceColumn": "tx_id",
+            "summarizeBy": "sum",
+            "lineageTag": "2b182f67-3db8-47aa-ac12-09336bb0e222"
+          },
+          {
+            "name": "investor_id",
+            "dataType": "string",
+            "sourceColumn": "investor_id",
+            "summarizeBy": "none",
+            "lineageTag": "87bc7f79-ab57-42c9-8963-0aed20ce63dd"
+          },
+          {
+            "name": "transaction_date",
+            "dataType": "dateTime",
+            "sourceColumn": "transaction_date",
+            "summarizeBy": "none",
+            "lineageTag": "7e996233-56eb-48d2-a800-9ac4fd463c1f"
+          },
+          {
+            "name": "amfi_code",
+            "dataType": "string",
+            "sourceColumn": "amfi_code",
+            "summarizeBy": "none",
+            "lineageTag": "eee960df-1e53-4002-bd81-2c7b2bc46826"
+          },
+          {
+            "name": "transaction_type",
+            "dataType": "string",
+            "sourceColumn": "transaction_type",
+            "summarizeBy": "none",
+            "lineageTag": "2532f4ad-568a-4f2a-935f-e09e6158a2b0"
+          },
+          {
+            "name": "amount_inr",
+            "dataType": "int64",
+            "sourceColumn": "amount_inr",
+            "summarizeBy": "sum",
+            "lineageTag": "a4375f56-9be9-431f-8864-877a6d8b4ac9"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "summarizeBy": "none",
+            "lineageTag": "f8a8aa56-a1cf-43a0-8df2-3650edc94d67"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none",
+            "lineageTag": "1313c9e5-a924-48e5-be0e-1082acfbd860"
+          },
+          {
+            "name": "city_tier",
+            "dataType": "string",
+            "sourceColumn": "city_tier",
+            "summarizeBy": "none",
+            "lineageTag": "29cf68ba-3d90-480e-99c3-e392cfc3b47c"
+          },
+          {
+            "name": "age_group",
+            "dataType": "string",
+            "sourceColumn": "age_group",
+            "summarizeBy": "none",
+            "lineageTag": "8f80e302-9258-4dee-85c0-5533cfa8fd06"
+          },
+          {
+            "name": "gender",
+            "dataType": "string",
+            "sourceColumn": "gender",
+            "summarizeBy": "none",
+            "lineageTag": "79451c47-be1f-40f8-95bb-6d5f4cdb3e47"
+          },
+          {
+            "name": "annual_income_lakh",
+            "dataType": "double",
+            "sourceColumn": "annual_income_lakh",
+            "summarizeBy": "sum",
+            "lineageTag": "4eb033b2-d37b-4d54-b33a-6e63490999ba"
+          },
+          {
+            "name": "payment_mode",
+            "dataType": "string",
+            "sourceColumn": "payment_mode",
+            "summarizeBy": "none",
+            "lineageTag": "413fd36f-202a-44a2-a5ff-b805abf2c148"
+          },
+          {
+            "name": "kyc_status",
+            "dataType": "string",
+            "sourceColumn": "kyc_status",
+            "summarizeBy": "none",
+            "lineageTag": "0d9d09ed-5b9c-4449-babf-fc931b1efe6e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_transactions-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\clean_transactions.csv\"),[Delimiter=\",\", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"tx_id\", Int64.Type}, {\"investor_id\", type text}, {\"transaction_date\", type date}, {\"amfi_code\", type text}, {\"transaction_type\", type text}, {\"amount_inr\", Int64.Type}, {\"state\", type text}, {\"city\", type text}, {\"city_tier\", type text}, {\"age_group\", type text}, {\"gender\", type text}, {\"annual_income_lakh\", type number}, {\"payment_mode\", type text}, {\"kyc_status\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Transaction Amount (Cr)",
+            "expression": "DIVIDE(SUM(fact_transactions[amount_inr]), 10000000)",
+            "formatString": "#,##0.00",
+            "lineageTag": "502c7419-6fbe-41b2-b45d-e0f27d9cdae7"
+          },
+          {
+            "name": "Avg SIP Ticket (INR)",
+            "expression": "CALCULATE(AVERAGE(fact_transactions[amount_inr]), fact_transactions[transaction_type] = \"SIP\")",
+            "formatString": "#,##0",
+            "lineageTag": "5af25639-c70c-488d-b8a1-8e167312d227"
+          }
+        ]
+      },
+      {
+        "name": "fact_scorecard",
+        "lineageTag": "25ad21b5-95a8-4e6a-8d7c-9d0c8ee6bcf8",
+        "columns": [
+          {
+            "name": "overall_rank",
+            "dataType": "int64",
+            "sourceColumn": "overall_rank",
+            "summarizeBy": "none",
+            "lineageTag": "278b4cf8-5e6a-486c-9e34-9e0d892b93a8"
+          },
+          {
+            "name": "amfi_code",
+            "dataType": "string",
+            "sourceColumn": "amfi_code",
+            "summarizeBy": "none",
+            "lineageTag": "6793025c-e4a3-42a4-a655-3d8faa6a0272"
+          },
+          {
+            "name": "scheme_name",
+            "dataType": "string",
+            "sourceColumn": "scheme_name",
+            "summarizeBy": "none",
+            "lineageTag": "f7069074-c25c-4db6-828f-90d01b982bdc"
+          },
+          {
+            "name": "fund_house",
+            "dataType": "string",
+            "sourceColumn": "fund_house",
+            "summarizeBy": "none",
+            "lineageTag": "3b53099e-1004-4590-a851-aba8c7ec1a7d"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none",
+            "lineageTag": "03c1979f-b7c8-4188-a0c5-2b01bdc886e9"
+          },
+          {
+            "name": "sub_category",
+            "dataType": "string",
+            "sourceColumn": "sub_category",
+            "summarizeBy": "none",
+            "lineageTag": "f72cceb5-6dfb-4021-a24f-4ef9e1655f47"
+          },
+          {
+            "name": "plan",
+            "dataType": "string",
+            "sourceColumn": "plan",
+            "summarizeBy": "none",
+            "lineageTag": "a84492d7-02d2-4c49-bb29-e6f14c45bef8"
+          },
+          {
+            "name": "risk_category",
+            "dataType": "string",
+            "sourceColumn": "risk_category",
+            "summarizeBy": "none",
+            "lineageTag": "f5f1168e-9197-4813-bc0a-63f5dc821ca5"
+          },
+          {
+            "name": "expense_ratio_pct",
+            "dataType": "double",
+            "sourceColumn": "expense_ratio_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "ed3860d1-fabc-4ad6-b4b7-c487b112e35d"
+          },
+          {
+            "name": "cagr_1yr_pct",
+            "dataType": "double",
+            "sourceColumn": "cagr_1yr_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "1b695d55-ab69-4688-9c95-b3199e2788d4"
+          },
+          {
+            "name": "cagr_3yr_pct",
+            "dataType": "double",
+            "sourceColumn": "cagr_3yr_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "2cc57f6c-9aec-4c90-96ff-401ef2d845ce"
+          },
+          {
+            "name": "cagr_full_period_pct",
+            "dataType": "double",
+            "sourceColumn": "cagr_full_period_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "5b5a118b-74d3-4425-b37a-806c6a2fe7ae"
+          },
+          {
+            "name": "ann_std_dev_pct",
+            "dataType": "double",
+            "sourceColumn": "ann_std_dev_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "d8166805-4b49-44a1-b7b0-a65b9085930c"
+          },
+          {
+            "name": "sharpe_ratio",
+            "dataType": "double",
+            "sourceColumn": "sharpe_ratio",
+            "summarizeBy": "sum",
+            "lineageTag": "572887b1-a301-4c74-beb0-b494f6411357"
+          },
+          {
+            "name": "sortino_ratio",
+            "dataType": "double",
+            "sourceColumn": "sortino_ratio",
+            "summarizeBy": "sum",
+            "lineageTag": "892576ba-78aa-491c-b8b8-3878caccff16"
+          },
+          {
+            "name": "alpha_pct",
+            "dataType": "double",
+            "sourceColumn": "alpha_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "9967c8ed-c7f3-4f72-978f-87ea321da984"
+          },
+          {
+            "name": "beta",
+            "dataType": "double",
+            "sourceColumn": "beta",
+            "summarizeBy": "sum",
+            "lineageTag": "0ca00ed9-83ba-45b6-82aa-4dc567c805b8"
+          },
+          {
+            "name": "tracking_error_nifty100_pct",
+            "dataType": "double",
+            "sourceColumn": "tracking_error_nifty100_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "e3135002-0505-4096-a7b6-3c88a377b539"
+          },
+          {
+            "name": "tracking_error_nifty50_pct",
+            "dataType": "double",
+            "sourceColumn": "tracking_error_nifty50_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "6fcc4560-4a44-4c6c-a987-4bc8f8fd952f"
+          },
+          {
+            "name": "max_drawdown_pct",
+            "dataType": "double",
+            "sourceColumn": "max_drawdown_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "eb5c1ac3-adc9-4771-aa4c-63c32fafb2ba"
+          },
+          {
+            "name": "peak_date",
+            "dataType": "string",
+            "sourceColumn": "peak_date",
+            "summarizeBy": "none",
+            "lineageTag": "44da6665-3ecb-4b02-85a5-413e724dc9c1"
+          },
+          {
+            "name": "trough_date",
+            "dataType": "string",
+            "sourceColumn": "trough_date",
+            "summarizeBy": "none",
+            "lineageTag": "71c79a23-000c-4476-ace2-40b7608e964f"
+          },
+          {
+            "name": "rank_3yr_return",
+            "dataType": "double",
+            "sourceColumn": "rank_3yr_return",
+            "summarizeBy": "sum",
+            "lineageTag": "644c5516-dcda-47e2-a292-6ea6d83d192e"
+          },
+          {
+            "name": "rank_sharpe",
+            "dataType": "double",
+            "sourceColumn": "rank_sharpe",
+            "summarizeBy": "sum",
+            "lineageTag": "03a7bb82-7e79-41ee-a32b-b904b40fdf66"
+          },
+          {
+            "name": "rank_alpha",
+            "dataType": "double",
+            "sourceColumn": "rank_alpha",
+            "summarizeBy": "sum",
+            "lineageTag": "519fcca1-84f8-4cd0-bed8-d1f615f19957"
+          },
+          {
+            "name": "rank_expense_inv",
+            "dataType": "double",
+            "sourceColumn": "rank_expense_inv",
+            "summarizeBy": "sum",
+            "lineageTag": "410d7952-c737-496e-8b3a-787f28eeab43"
+          },
+          {
+            "name": "rank_max_dd_inv",
+            "dataType": "double",
+            "sourceColumn": "rank_max_dd_inv",
+            "summarizeBy": "sum",
+            "lineageTag": "0a302463-7ad5-4080-a8b8-9e7bed12d553"
+          },
+          {
+            "name": "composite_score",
+            "dataType": "double",
+            "sourceColumn": "composite_score",
+            "summarizeBy": "sum",
+            "lineageTag": "7ab5e1e3-578a-4e22-9ad9-f2458fb796e7"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_scorecard-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\fund_scorecard.csv\"),[Delimiter=\",\", Columns=28, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"overall_rank\", Int64.Type}, {\"amfi_code\", type text}, {\"scheme_name\", type text}, {\"fund_house\", type text}, {\"category\", type text}, {\"sub_category\", type text}, {\"plan\", type text}, {\"risk_category\", type text}, {\"expense_ratio_pct\", type number}, {\"cagr_1yr_pct\", type number}, {\"cagr_3yr_pct\", type number}, {\"cagr_full_period_pct\", type number}, {\"ann_std_dev_pct\", type number}, {\"sharpe_ratio\", type number}, {\"sortino_ratio\", type number}, {\"alpha_pct\", type number}, {\"beta\", type number}, {\"tracking_error_nifty100_pct\", type number}, {\"tracking_error_nifty50_pct\", type number}, {\"max_drawdown_pct\", type number}, {\"peak_date\", type text}, {\"trough_date\", type text}, {\"rank_3yr_return\", type number}, {\"rank_sharpe\", type number}, {\"rank_alpha\", type number}, {\"rank_expense_inv\", type number}, {\"rank_max_dd_inv\", type number}, {\"composite_score\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_performance",
+        "lineageTag": "f15a1827-a9fc-4d72-a9a9-d92b8f91f8ac",
+        "columns": [
+          {
+            "name": "amfi_code",
+            "dataType": "string",
+            "sourceColumn": "amfi_code",
+            "summarizeBy": "none",
+            "lineageTag": "237ad67c-003b-4abc-9e85-8482a14b3a57"
+          },
+          {
+            "name": "scheme_name",
+            "dataType": "string",
+            "sourceColumn": "scheme_name",
+            "summarizeBy": "none",
+            "lineageTag": "0fbf3380-cd38-4640-a238-bfbe34c87d30"
+          },
+          {
+            "name": "fund_house",
+            "dataType": "string",
+            "sourceColumn": "fund_house",
+            "summarizeBy": "none",
+            "lineageTag": "a984d016-2c31-4ca6-808e-e8995280401c"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none",
+            "lineageTag": "1db3dcd7-d69f-4a21-9f11-b7bae73fa1fb"
+          },
+          {
+            "name": "plan",
+            "dataType": "string",
+            "sourceColumn": "plan",
+            "summarizeBy": "none",
+            "lineageTag": "2fa6fef2-e20c-46e1-8164-193d402f13c0"
+          },
+          {
+            "name": "return_1yr_pct",
+            "dataType": "double",
+            "sourceColumn": "return_1yr_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "563edbd7-8987-4223-be3a-ffe711d32e50"
+          },
+          {
+            "name": "return_3yr_pct",
+            "dataType": "double",
+            "sourceColumn": "return_3yr_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "3f93823d-6d8e-4afe-ae24-bd58500f3bcf"
+          },
+          {
+            "name": "return_5yr_pct",
+            "dataType": "double",
+            "sourceColumn": "return_5yr_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "955ea15c-303b-413a-86f0-0994a1258ad5"
+          },
+          {
+            "name": "benchmark_3yr_pct",
+            "dataType": "double",
+            "sourceColumn": "benchmark_3yr_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "3b20e8f3-fc6a-4703-afcf-61236e95cf03"
+          },
+          {
+            "name": "alpha",
+            "dataType": "double",
+            "sourceColumn": "alpha",
+            "summarizeBy": "sum",
+            "lineageTag": "8552429d-27a1-4fa4-895e-9b445537a8a1"
+          },
+          {
+            "name": "beta",
+            "dataType": "double",
+            "sourceColumn": "beta",
+            "summarizeBy": "sum",
+            "lineageTag": "c8780d8b-2112-4c14-bf6a-bc24da6f1b2a"
+          },
+          {
+            "name": "sharpe_ratio",
+            "dataType": "double",
+            "sourceColumn": "sharpe_ratio",
+            "summarizeBy": "sum",
+            "lineageTag": "81768d52-d35b-4b4c-afc8-4fdc242ca777"
+          },
+          {
+            "name": "sortino_ratio",
+            "dataType": "double",
+            "sourceColumn": "sortino_ratio",
+            "summarizeBy": "sum",
+            "lineageTag": "91192b8f-747d-43a8-af74-00f2fc620020"
+          },
+          {
+            "name": "std_dev_ann_pct",
+            "dataType": "double",
+            "sourceColumn": "std_dev_ann_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "d6767d18-b409-4e80-ad2b-b43445363465"
+          },
+          {
+            "name": "max_drawdown_pct",
+            "dataType": "double",
+            "sourceColumn": "max_drawdown_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "e2d73830-3a4c-456e-9d1b-e1c405df5fd7"
+          },
+          {
+            "name": "aum_crore",
+            "dataType": "int64",
+            "sourceColumn": "aum_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "86ec2aa1-0890-40c4-acbc-95587504de75"
+          },
+          {
+            "name": "expense_ratio_pct",
+            "dataType": "double",
+            "sourceColumn": "expense_ratio_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "156a960b-b287-4c18-a95e-77b3533d0349"
+          },
+          {
+            "name": "morningstar_rating",
+            "dataType": "int64",
+            "sourceColumn": "morningstar_rating",
+            "summarizeBy": "sum",
+            "lineageTag": "53ac097a-c21d-462d-a70a-5777ffe7b3c3"
+          },
+          {
+            "name": "risk_grade",
+            "dataType": "string",
+            "sourceColumn": "risk_grade",
+            "summarizeBy": "none",
+            "lineageTag": "3e498745-e031-41fc-9e8e-2a8bb59b5ad8"
+          },
+          {
+            "name": "is_negative_sharpe",
+            "dataType": "int64",
+            "sourceColumn": "is_negative_sharpe",
+            "summarizeBy": "sum",
+            "lineageTag": "fcd170c0-eba3-4161-9fcc-aa07a0d979f5"
+          },
+          {
+            "name": "is_expense_out_of_range",
+            "dataType": "int64",
+            "sourceColumn": "is_expense_out_of_range",
+            "summarizeBy": "sum",
+            "lineageTag": "7481c8cc-a2e1-4d7b-9658-f4b27253f12d"
+          },
+          {
+            "name": "is_high_sharpe_outlier",
+            "dataType": "int64",
+            "sourceColumn": "is_high_sharpe_outlier",
+            "summarizeBy": "sum",
+            "lineageTag": "437d0e47-e3de-48a1-aeec-a3f9a2b13aa3"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_performance-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\clean_performance.csv\"),[Delimiter=\",\", Columns=22, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"amfi_code\", type text}, {\"scheme_name\", type text}, {\"fund_house\", type text}, {\"category\", type text}, {\"plan\", type text}, {\"return_1yr_pct\", type number}, {\"return_3yr_pct\", type number}, {\"return_5yr_pct\", type number}, {\"benchmark_3yr_pct\", type number}, {\"alpha\", type number}, {\"beta\", type number}, {\"sharpe_ratio\", type number}, {\"sortino_ratio\", type number}, {\"std_dev_ann_pct\", type number}, {\"max_drawdown_pct\", type number}, {\"aum_crore\", Int64.Type}, {\"expense_ratio_pct\", type number}, {\"morningstar_rating\", Int64.Type}, {\"risk_grade\", type text}, {\"is_negative_sharpe\", Int64.Type}, {\"is_expense_out_of_range\", Int64.Type}, {\"is_high_sharpe_outlier\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_aum",
+        "lineageTag": "c1c26c59-e243-4e8f-9379-a874a8f48590",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none",
+            "lineageTag": "575a08c0-a594-4da0-9a2c-fd7f999a5cd0"
+          },
+          {
+            "name": "fund_house",
+            "dataType": "string",
+            "sourceColumn": "fund_house",
+            "summarizeBy": "none",
+            "lineageTag": "e6f0b1d7-bba9-4c2e-ad25-de1232dfd2eb"
+          },
+          {
+            "name": "aum_lakh_crore",
+            "dataType": "double",
+            "sourceColumn": "aum_lakh_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "36b7c790-016c-4c25-9f10-6247f8c450c7"
+          },
+          {
+            "name": "aum_crore",
+            "dataType": "int64",
+            "sourceColumn": "aum_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "68e01cfe-2ef0-4364-9cae-4fb564708c40"
+          },
+          {
+            "name": "num_schemes",
+            "dataType": "int64",
+            "sourceColumn": "num_schemes",
+            "summarizeBy": "sum",
+            "lineageTag": "86f08a94-16c3-498b-b065-004aade8f76c"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_aum-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\clean_aum_by_fund_house.csv\"),[Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"date\", type date}, {\"fund_house\", type text}, {\"aum_lakh_crore\", type number}, {\"aum_crore\", Int64.Type}, {\"num_schemes\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Latest Total Top10 AUM (L Cr)",
+            "expression": "CALCULATE(SUM(fact_aum[aum_lakh_crore]), LASTDATE(fact_aum[date]))",
+            "formatString": "#,##0.00",
+            "lineageTag": "b678e1b7-afe4-4fd3-8c19-4c368927903c"
+          },
+          {
+            "name": "Latest Top10 Schemes Count",
+            "expression": "CALCULATE(SUM(fact_aum[num_schemes]), LASTDATE(fact_aum[date]))",
+            "formatString": "#,##0",
+            "lineageTag": "5b796375-cba0-447b-bfaa-383c426d21b5"
+          }
+        ]
+      },
+      {
+        "name": "fact_sip_industry",
+        "lineageTag": "00cc0e43-9060-4699-a7b3-805ce3897c35",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "lineageTag": "3899ffb8-321b-4b5e-935f-853f16579cb9"
+          },
+          {
+            "name": "sip_inflow_crore",
+            "dataType": "int64",
+            "sourceColumn": "sip_inflow_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "4ac89a3c-1034-4355-afd8-b4f56e34e05f"
+          },
+          {
+            "name": "active_sip_accounts_crore",
+            "dataType": "double",
+            "sourceColumn": "active_sip_accounts_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "ec1e88a7-b186-452c-b5b7-7b2a6c3d58a5"
+          },
+          {
+            "name": "new_sip_accounts_lakh",
+            "dataType": "double",
+            "sourceColumn": "new_sip_accounts_lakh",
+            "summarizeBy": "sum",
+            "lineageTag": "e33e1cd1-0ed1-4799-b956-691c6fa6ba43"
+          },
+          {
+            "name": "sip_aum_lakh_crore",
+            "dataType": "double",
+            "sourceColumn": "sip_aum_lakh_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "4645399e-13bf-430e-8116-a8fa8f1c0554"
+          },
+          {
+            "name": "yoy_growth_pct",
+            "dataType": "double",
+            "sourceColumn": "yoy_growth_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "c8d8281e-2bfe-452b-9fb2-9d60b1c77967"
+          },
+          {
+            "name": "is_new_sip_spike",
+            "dataType": "int64",
+            "sourceColumn": "is_new_sip_spike",
+            "summarizeBy": "sum",
+            "lineageTag": "e386d49c-fb05-4a48-a08a-64e5fb343008"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_sip_industry-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\clean_monthly_sip_inflows.csv\"),[Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"month\", type text}, {\"sip_inflow_crore\", Int64.Type}, {\"active_sip_accounts_crore\", type number}, {\"new_sip_accounts_lakh\", type number}, {\"sip_aum_lakh_crore\", type number}, {\"yoy_growth_pct\", type number}, {\"is_new_sip_spike\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Peak Monthly SIP Inflow (Cr)",
+            "expression": "MAX(fact_sip_industry[sip_inflow_crore])",
+            "formatString": "#,##0",
+            "lineageTag": "f234371f-65b2-4ccf-a542-2376ec13f306"
+          }
+        ]
+      },
+      {
+        "name": "fact_category_inflows",
+        "lineageTag": "eccca7f1-c972-4f53-aaf7-005ee75943ef",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "lineageTag": "107e48ff-5139-4f6d-8ccd-531a18428228"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none",
+            "lineageTag": "90e4bb43-572c-42b1-b4ce-d095348696fa"
+          },
+          {
+            "name": "net_inflow_crore",
+            "dataType": "double",
+            "sourceColumn": "net_inflow_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "48395a17-c45b-4082-abfd-399dd594c9d8"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_category_inflows-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\clean_category_inflows.csv\"),[Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"month\", type text}, {\"category\", type text}, {\"net_inflow_crore\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_folio_count",
+        "lineageTag": "e9393150-5faf-4737-b357-03d4bb6cbf0d",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "lineageTag": "cf523867-9854-4415-a992-e2af8ee4ae8f"
+          },
+          {
+            "name": "total_folios_crore",
+            "dataType": "double",
+            "sourceColumn": "total_folios_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "6b3af4a8-218f-4e38-951a-783425016b2f"
+          },
+          {
+            "name": "equity_folios_crore",
+            "dataType": "double",
+            "sourceColumn": "equity_folios_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "be5dcee4-e185-492a-bd04-ea2618af84dd"
+          },
+          {
+            "name": "debt_folios_crore",
+            "dataType": "double",
+            "sourceColumn": "debt_folios_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "ea1cdcff-293d-4844-b92e-ca5d1d585aa7"
+          },
+          {
+            "name": "hybrid_folios_crore",
+            "dataType": "double",
+            "sourceColumn": "hybrid_folios_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "9a3f6eb8-023f-4a5a-830e-910ee732c8bc"
+          },
+          {
+            "name": "others_folios_crore",
+            "dataType": "double",
+            "sourceColumn": "others_folios_crore",
+            "summarizeBy": "sum",
+            "lineageTag": "56c9c822-6d54-47e4-a1bb-a9eae8a96888"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_folio_count-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\clean_industry_folio_count.csv\"),[Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"month\", type text}, {\"total_folios_crore\", type number}, {\"equity_folios_crore\", type number}, {\"debt_folios_crore\", type number}, {\"hybrid_folios_crore\", type number}, {\"others_folios_crore\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_benchmarks",
+        "lineageTag": "ece6cbc2-f718-4fd2-9be9-a0edb2340b30",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none",
+            "lineageTag": "bdf9fad9-e2f2-4ca9-ba92-62c2f31b20b8"
+          },
+          {
+            "name": "index_name",
+            "dataType": "string",
+            "sourceColumn": "index_name",
+            "summarizeBy": "none",
+            "lineageTag": "e365a8d7-e745-431c-a52e-9b7d462296ab"
+          },
+          {
+            "name": "close_value",
+            "dataType": "double",
+            "sourceColumn": "close_value",
+            "summarizeBy": "sum",
+            "lineageTag": "c8c379ae-48d6-408c-ae86-21d634c202fe"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_benchmarks-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\clean_benchmark_indices.csv\"),[Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"date\", type date}, {\"index_name\", type text}, {\"close_value\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_holdings",
+        "lineageTag": "bbd99b1b-6ea2-4b27-822f-c85d8e267363",
+        "columns": [
+          {
+            "name": "amfi_code",
+            "dataType": "string",
+            "sourceColumn": "amfi_code",
+            "summarizeBy": "none",
+            "lineageTag": "9fb36667-fc3b-469b-a9e7-e6b3a2d96c2e"
+          },
+          {
+            "name": "stock_symbol",
+            "dataType": "string",
+            "sourceColumn": "stock_symbol",
+            "summarizeBy": "none",
+            "lineageTag": "27f73560-055b-4450-847a-a72359de0adc"
+          },
+          {
+            "name": "stock_name",
+            "dataType": "string",
+            "sourceColumn": "stock_name",
+            "summarizeBy": "none",
+            "lineageTag": "e9cf4795-7277-40ec-9126-8229ab3a8039"
+          },
+          {
+            "name": "sector",
+            "dataType": "string",
+            "sourceColumn": "sector",
+            "summarizeBy": "none",
+            "lineageTag": "1cc6eb8c-24f2-4225-990c-405c125038f7"
+          },
+          {
+            "name": "weight_pct",
+            "dataType": "double",
+            "sourceColumn": "weight_pct",
+            "summarizeBy": "sum",
+            "lineageTag": "909763db-ae59-4361-baa8-a8b40e0100a5"
+          },
+          {
+            "name": "market_value_cr",
+            "dataType": "double",
+            "sourceColumn": "market_value_cr",
+            "summarizeBy": "sum",
+            "lineageTag": "e8eb20fe-73a8-4e16-ae4b-f0acb2a3343f"
+          },
+          {
+            "name": "current_price_inr",
+            "dataType": "double",
+            "sourceColumn": "current_price_inr",
+            "summarizeBy": "sum",
+            "lineageTag": "e07ba72a-535e-4740-8980-20ea4c292e56"
+          },
+          {
+            "name": "portfolio_date",
+            "dataType": "dateTime",
+            "sourceColumn": "portfolio_date",
+            "summarizeBy": "none",
+            "lineageTag": "a0b2af30-f0a2-4b65-90e7-605152ab9198"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_holdings-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\KIRAN KUMAR\\Capstone internship\\data\\processed\\clean_portfolio_holdings.csv\"),[Delimiter=\",\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"amfi_code\", type text}, {\"stock_symbol\", type text}, {\"stock_name\", type text}, {\"sector\", type text}, {\"weight_pct\", type number}, {\"market_value_cr\", type number}, {\"current_price_inr\", type number}, {\"portfolio_date\", type date}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "6e6039d1-3485-4b00-8444-f248c7d0e6fd",
+        "fromTable": "fact_nav",
+        "fromColumn": "amfi_code",
+        "toTable": "dim_fund",
+        "toColumn": "amfi_code",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "fcf78739-5cb0-4748-b9bd-dcca5ab0e989",
+        "fromTable": "fact_transactions",
+        "fromColumn": "amfi_code",
+        "toTable": "dim_fund",
+        "toColumn": "amfi_code",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "2e3d9cf1-d5c4-400a-a49b-13cca3b904b9",
+        "fromTable": "fact_scorecard",
+        "fromColumn": "amfi_code",
+        "toTable": "dim_fund",
+        "toColumn": "amfi_code",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "bc302c3e-d240-46a8-8171-d0286e810b8c",
+        "fromTable": "fact_performance",
+        "fromColumn": "amfi_code",
+        "toTable": "dim_fund",
+        "toColumn": "amfi_code",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "05487b1d-82a4-467e-a72b-8526e5dae31c",
+        "fromTable": "fact_holdings",
+        "fromColumn": "amfi_code",
+        "toTable": "dim_fund",
+        "toColumn": "amfi_code",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "15d0d263-ced7-43a9-a04a-b2838d7002be",
+        "fromTable": "fact_nav",
+        "fromColumn": "nav_date",
+        "toTable": "dim_date",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "4ebb6c1c-7fd0-4890-995f-792e7d364e77",
+        "fromTable": "fact_transactions",
+        "fromColumn": "transaction_date",
+        "toTable": "dim_date",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "5d210bd7-3a3a-45c6-8bc3-2af0b926c50a",
+        "fromTable": "fact_aum",
+        "fromColumn": "date",
+        "toTable": "dim_date",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "aa23703f-38a3-4210-8897-98a7a6886878",
+        "fromTable": "fact_benchmarks",
+        "fromColumn": "date",
+        "toTable": "dim_date",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

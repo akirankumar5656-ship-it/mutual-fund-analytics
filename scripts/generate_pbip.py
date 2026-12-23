@@ -1,6 +1,7 @@
-"""Generate a native Power BI Project (.pbip) with TMDL semantic model and Bluestock Report."""
+"""Generate a Microsoft-schema-validated Power BI Project (.pbip) with model.bim & Report."""
 
 import json
+import shutil
 from pathlib import Path
 import uuid
 import pandas as pd
@@ -32,7 +33,7 @@ def _uid() -> str:
     return str(uuid.uuid4())
 
 
-def _tmdl_dtype(series: pd.Series, override: str | None) -> tuple[str, str]:
+def _dtype(series: pd.Series, override: str | None) -> tuple[str, str]:
     if override == "dateTime":
         return "dateTime", "type date"
     if override == "string":
@@ -46,90 +47,106 @@ def _tmdl_dtype(series: pd.Series, override: str | None) -> tuple[str, str]:
     return "string", "type text"
 
 
-def _build_table_tmdl(table_name: str, csv_name: str, overrides: dict[str, str], measures: list[str] | None = None) -> str:
+def _build_table_obj(table_name: str, csv_name: str, overrides: dict[str, str], measures: list[dict] | None = None) -> dict:
     csv_path = PROCESSED_DIR / csv_name
     df = pd.read_csv(csv_path, nrows=200)
-    lines = [f"table {table_name}", f"\tlineageTag: {_uid()}", ""]
+    cols = []
     m_types = []
 
     for col in df.columns:
-        tmdl_t, m_t = _tmdl_dtype(df[col], overrides.get(col))
+        t_type, m_t = _dtype(df[col], overrides.get(col))
         m_types.append(f'{{"{col}", {m_t}}}')
-        summ = "none" if tmdl_t in {"string", "dateTime"} or col in {"amfi_code", "overall_rank"} else "sum"
-        lines.extend(
-            [
-                f"\tcolumn {col}",
-                f"\t\tdataType: {tmdl_t}",
-                f"\t\tsummarizeBy: {summ}",
-                f"\t\tsourceColumn: {col}",
-                f"\t\tlineageTag: {_uid()}",
-                "",
-            ]
+        summ = "none" if t_type in {"string", "dateTime"} or col in {"amfi_code", "overall_rank"} else "sum"
+        cols.append(
+            {
+                "name": col,
+                "dataType": t_type,
+                "sourceColumn": col,
+                "summarizeBy": summ,
+                "lineageTag": _uid(),
+            }
         )
 
-    if measures:
-        for m_line in measures:
-            lines.append(m_line)
-        lines.append("")
-
     m_col_list = ", ".join(m_types)
-    lines.extend(
-        [
-            f"\tpartition '{table_name}-Partition' = m",
-            "\t\tmode: import",
-            "\t\tsource =",
-            "\t\t\tlet",
-            f'\t\t\t\tSource = Csv.Document(File.Contents("{str(csv_path.resolve())}"),[Delimiter=",", Columns={len(df.columns)}, Encoding=65001, QuoteStyle=QuoteStyle.None]),',
-            '\t\t\t\t#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),',
-            f'\t\t\t\t#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{{m_col_list}}})',
-            "\t\t\tin",
-            '\t\t\t\t#"Changed Type"',
-            "",
-        ]
-    )
-    return "\n".join(lines)
+    csv_abs = str(csv_path.resolve())
+    m_expr = [
+        "let",
+        f'    Source = Csv.Document(File.Contents("{csv_abs}"),[Delimiter=",", Columns={len(df.columns)}, Encoding=65001, QuoteStyle=QuoteStyle.None]),',
+        '    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),',
+        f'    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{{m_col_list}}})',
+        "in",
+        '    #"Changed Type"',
+    ]
+
+    tbl = {
+        "name": table_name,
+        "lineageTag": _uid(),
+        "columns": cols,
+        "partitions": [
+            {
+                "name": f"{table_name}-Partition",
+                "mode": "import",
+                "source": {"type": "m", "expression": m_expr},
+            }
+        ],
+    }
+    if measures:
+        tbl["measures"] = measures
+    return tbl
 
 
-def _build_dim_date_tmdl() -> str:
-    return "\n".join(
-        [
-            "table dim_date",
-            f"\tlineageTag: {_uid()}",
-            "",
-            "\tcolumn Date",
-            "\t\tdataType: dateTime",
-            "\t\tisKey",
-            "\t\tformatString: yyyy-mm-dd",
-            "\t\tsummarizeBy: none",
-            "\t\tsourceColumn: [Date]",
-            f"\t\tlineageTag: {_uid()}",
-            "",
-            "\tcolumn Year",
-            "\t\tdataType: int64",
-            "\t\tsummarizeBy: none",
-            "\t\texpression: YEAR(dim_date[Date])",
-            f"\t\tlineageTag: {_uid()}",
-            "",
-            "\tcolumn YearMonth",
-            "\t\tdataType: string",
-            "\t\tsummarizeBy: none",
-            '\t\texpression: FORMAT(dim_date[Date], "yyyy-MM")',
-            f"\t\tlineageTag: {_uid()}",
-            "",
-            "\tpartition 'dim_date-Partition' = calculated",
-            "\t\tmode: import",
-            '\t\tsource = CALENDAR(DATE(2022, 1, 1), DATE(2026, 6, 30))',
-            "",
-        ]
-    )
+def _build_dim_date_obj() -> dict:
+    return {
+        "name": "dim_date",
+        "lineageTag": _uid(),
+        "columns": [
+            {
+                "name": "Date",
+                "dataType": "dateTime",
+                "isKey": True,
+                "formatString": "yyyy-mm-dd",
+                "sourceColumn": "[Date]",
+                "summarizeBy": "none",
+                "lineageTag": _uid(),
+            },
+            {
+                "name": "Year",
+                "type": "calculated",
+                "dataType": "int64",
+                "expression": "YEAR(dim_date[Date])",
+                "summarizeBy": "none",
+                "lineageTag": _uid(),
+            },
+            {
+                "name": "YearMonth",
+                "type": "calculated",
+                "dataType": "string",
+                "expression": 'FORMAT(dim_date[Date], "yyyy-MM")',
+                "summarizeBy": "none",
+                "lineageTag": _uid(),
+            },
+        ],
+        "partitions": [
+            {
+                "name": "dim_date-Partition",
+                "mode": "import",
+                "source": {
+                    "type": "calculated",
+                    "expression": "CALENDAR(DATE(2022, 1, 1), DATE(2026, 6, 30))",
+                },
+            }
+        ],
+    }
 
 
 def generate_pbip() -> Path:
-    tables_dir = MODEL_DIR / "definition" / "tables"
-    tables_dir.mkdir(parents=True, exist_ok=True)
+    tmdl_dir = MODEL_DIR / "definition"
+    if tmdl_dir.exists():
+        shutil.rmtree(tmdl_dir)
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. Root .pbip pointer
+    # 1. Root .pbip
     PBIP_FILE.write_text(
         json.dumps(
             {
@@ -143,89 +160,96 @@ def generate_pbip() -> Path:
         encoding="utf-8",
     )
 
-    # 2. SemanticModel definition.pbism + database.tmdl + model.tmdl
+    # 2. SemanticModel definition.pbism (v1.0 -> model.bim)
     (MODEL_DIR / "definition.pbism").write_text(
-        json.dumps(
-            {
-                "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json",
-                "version": "4.0",
-                "settings": {},
-            },
-            indent=2,
-        ),
+        json.dumps({"version": "1.0", "settings": {}}, indent=2),
         encoding="utf-8",
     )
-    (MODEL_DIR / "definition" / "database.tmdl").write_text(
-        "database SemanticModel\n\tcompatibilityLevel: 1567\n",
-        encoding="utf-8",
-    )
-
-    aum_measures = [
-        "\tmeasure 'Latest Total Top10 AUM (L Cr)' = CALCULATE(SUM(fact_aum[aum_lakh_crore]), LASTDATE(fact_aum[date]))\n\t\tformatString: #,##0.00\n\t\tlineageTag: " + _uid(),
-        "\tmeasure 'Latest Top10 Schemes Count' = CALCULATE(SUM(fact_aum[num_schemes]), LASTDATE(fact_aum[date]))\n\t\tformatString: #,##0\n\t\tlineageTag: " + _uid(),
-    ]
-    tx_measures = [
-        "\tmeasure 'Total Transaction Amount (Cr)' = DIVIDE(SUM(fact_transactions[amount_inr]), 10000000)\n\t\tformatString: #,##0.00\n\t\tlineageTag: " + _uid(),
-        "\tmeasure 'Avg SIP Ticket (INR)' = CALCULATE(AVERAGE(fact_transactions[amount_inr]), fact_transactions[transaction_type] = \"SIP\")\n\t\tformatString: #,##0\n\t\tlineageTag: " + _uid(),
-    ]
-    sip_measures = [
-        "\tmeasure 'Peak Monthly SIP Inflow (Cr)' = MAX(fact_sip_industry[sip_inflow_crore])\n\t\tformatString: #,##0\n\t\tlineageTag: " + _uid(),
-    ]
 
     measure_map = {
-        "fact_aum": aum_measures,
-        "fact_transactions": tx_measures,
-        "fact_sip_industry": sip_measures,
+        "fact_aum": [
+            {
+                "name": "Latest Total Top10 AUM (L Cr)",
+                "expression": "CALCULATE(SUM(fact_aum[aum_lakh_crore]), LASTDATE(fact_aum[date]))",
+                "formatString": "#,##0.00",
+                "lineageTag": _uid(),
+            },
+            {
+                "name": "Latest Top10 Schemes Count",
+                "expression": "CALCULATE(SUM(fact_aum[num_schemes]), LASTDATE(fact_aum[date]))",
+                "formatString": "#,##0",
+                "lineageTag": _uid(),
+            },
+        ],
+        "fact_transactions": [
+            {
+                "name": "Total Transaction Amount (Cr)",
+                "expression": "DIVIDE(SUM(fact_transactions[amount_inr]), 10000000)",
+                "formatString": "#,##0.00",
+                "lineageTag": _uid(),
+            },
+            {
+                "name": "Avg SIP Ticket (INR)",
+                "expression": 'CALCULATE(AVERAGE(fact_transactions[amount_inr]), fact_transactions[transaction_type] = "SIP")',
+                "formatString": "#,##0",
+                "lineageTag": _uid(),
+            },
+        ],
+        "fact_sip_industry": [
+            {
+                "name": "Peak Monthly SIP Inflow (Cr)",
+                "expression": "MAX(fact_sip_industry[sip_inflow_crore])",
+                "formatString": "#,##0",
+                "lineageTag": _uid(),
+            },
+        ],
     }
 
-    table_refs = ["dim_date"]
-    (tables_dir / "dim_date.tmdl").write_text(_build_dim_date_tmdl(), encoding="utf-8")
-
-    for tname, csv_name, overrides in TABLE_DEFS:
-        tmdl_text = _build_table_tmdl(tname, csv_name, overrides, measures=measure_map.get(tname))
-        (tables_dir / f"{tname}.tmdl").write_text(tmdl_text, encoding="utf-8")
-        table_refs.append(tname)
-
-    model_lines = [
-        "model Model",
-        "\tculture: en-US",
-        "\tdefaultPowerBIDataSourceVersion: powerBI_V3",
-        "\tsourceQueryCulture: en-US",
-        "\tdiscourageImplicitMeasures",
-        "",
-    ] + [f"\tref table {t}" for t in table_refs]
-    (MODEL_DIR / "definition" / "model.tmdl").write_text("\n".join(model_lines) + "\n", encoding="utf-8")
-
-    # 3. Relationships on amfi_code and date
-    rel_pairs = [
-        ("fact_nav.amfi_code", "dim_fund.amfi_code", "oneDirection"),
-        ("fact_transactions.amfi_code", "dim_fund.amfi_code", "oneDirection"),
-        ("fact_scorecard.amfi_code", "dim_fund.amfi_code", "oneDirection"),
-        ("fact_performance.amfi_code", "dim_fund.amfi_code", "oneDirection"),
-        ("fact_holdings.amfi_code", "dim_fund.amfi_code", "oneDirection"),
-        ("fact_nav.nav_date", "dim_date.Date", "oneDirection"),
-        ("fact_transactions.transaction_date", "dim_date.Date", "oneDirection"),
-        ("fact_aum.date", "dim_date.Date", "oneDirection"),
-        ("fact_benchmarks.date", "dim_date.Date", "oneDirection"),
+    tables = [_build_dim_date_obj()] + [
+        _build_table_obj(tname, csv_name, overrides, measures=measure_map.get(tname))
+        for tname, csv_name, overrides in TABLE_DEFS
     ]
-    rel_lines = []
-    for frm, to, cfb in rel_pairs:
-        rel_lines.extend(
-            [
-                f"relationship {_uid()}",
-                f"\tfromColumn: {frm}",
-                f"\ttoColumn: {to}",
-                f"\tcrossFilteringBehavior: {cfb}",
-                "",
-            ]
-        )
-    (MODEL_DIR / "definition" / "relationships.tmdl").write_text("\n".join(rel_lines), encoding="utf-8")
 
-    # 4. Report folder (PBIR-Legacy v1.0 with 4 sections + NAV Drill-Through)
+    rel_pairs = [
+        ("fact_nav", "amfi_code", "dim_fund", "amfi_code"),
+        ("fact_transactions", "amfi_code", "dim_fund", "amfi_code"),
+        ("fact_scorecard", "amfi_code", "dim_fund", "amfi_code"),
+        ("fact_performance", "amfi_code", "dim_fund", "amfi_code"),
+        ("fact_holdings", "amfi_code", "dim_fund", "amfi_code"),
+        ("fact_nav", "nav_date", "dim_date", "Date"),
+        ("fact_transactions", "transaction_date", "dim_date", "Date"),
+        ("fact_aum", "date", "dim_date", "Date"),
+        ("fact_benchmarks", "date", "dim_date", "Date"),
+    ]
+    relationships = [
+        {
+            "name": _uid(),
+            "fromTable": ft,
+            "fromColumn": fc,
+            "toTable": tt,
+            "toColumn": tc,
+            "crossFilteringBehavior": "oneDirection",
+        }
+        for ft, fc, tt, tc in rel_pairs
+    ]
+
+    bim = {
+        "compatibilityLevel": 1567,
+        "model": {
+            "culture": "en-US",
+            "defaultPowerBIDataSourceVersion": "powerBI_V3",
+            "sourceQueryCulture": "en-US",
+            "discourageImplicitMeasures": True,
+            "tables": tables,
+            "relationships": relationships,
+        },
+    }
+    (MODEL_DIR / "model.bim").write_text(json.dumps(bim, indent=2), encoding="utf-8")
+
+    # 3. Report folder (PBIR-Legacy v1.0)
     (REPORT_DIR / "definition.pbir").write_text(
         json.dumps(
             {
-                "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/1.0.0/schema.json",
                 "version": "1.0",
                 "datasetReference": {"byPath": {"path": "../bluestock_mf_dashboard.SemanticModel"}},
             },
@@ -253,7 +277,7 @@ def generate_pbip() -> Path:
         encoding="utf-8",
     )
 
-    print(f"Generated Power BI Project -> {PBIP_FILE.relative_to(PROJECT_ROOT)}")
+    print(f"Generated Power BI Project (model.bim v1.0) -> {PBIP_FILE.relative_to(PROJECT_ROOT)}")
     return PBIP_FILE
 
 
